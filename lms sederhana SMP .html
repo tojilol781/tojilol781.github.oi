@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Siswa - SMP PGRI Sumberagung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      /* Latar belakang ungu cerah & segar */
+      --bg-outer: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 50%, #a855f7 100%);
+      --bg-shell: linear-gradient(180deg, #ede9fe 0%, #ddd6fe 50%, #e9d5ff 100%);
+
+      /* Teks kontras tinggi agar jelas terbaca */
+      --text-main: #1e1b4b;
+      --text-secondary: #1f2937;
+      --text-muted: #4b5563;
+
+      /* Palet Warna Cerah Solid & Tegas Tiap Bar */
+      --bar-header-bg: linear-gradient(125deg, #7c3aed 0%, #ec4899 52%, #f97316 100%);
+      --bar-hero-bg: linear-gradient(135deg, #fef08a 0%, #bae6fd 52%, #e9d5ff 100%);
+      --bar-announcement-bg: #ffedd5;
+      --bar-announcement-border: #fb923c;
+      --bar-announcement-item: #ffffff;
+
+      /* Palet Kartu Tugas Cerah Bergantian */
+      --task-sky-bg: #bae6fd;
+      --task-sky-border: #0284c7;
+      --task-mint-bg: #bbf7d0;
+      --task-mint-border: #16a34a;
+      --task-sunny-bg: #fef08a;
+      --task-sunny-border: #eab308;
+      --task-pink-bg: #fbcfe8;
+      --task-pink-border: #db2777;
+
+      /* Palet Absensi, Riwayat, & Admin */
+      --bar-absensi-bg: #a5f3fc;
+      --bar-absensi-border: #06b6d4;
+      --bar-history-task: #ddd6fe;
+      --bar-history-task-border: #7c3aed;
+      --bar-history-absensi: #a7f3d0;
+      --bar-history-absensi-border: #059669;
+      --bar-admin-bg: #e0e7ff;
+      --bar-admin-border: #4f46e5;
+
+      /* Bayangan playful ala stiker */
+      --sticker-shadow: 0 8px 0 rgba(30, 27, 75, 0.12), 0 14px 24px rgba(30, 27, 75, 0.12);
+      --sticker-shadow-hover: 0 11px 0 rgba(30, 27, 75, 0.15), 0 18px 28px rgba(30, 27, 75, 0.16);
+
+      /* Semua Garis Tepi Bulat Penuh */
+      --radius-card: 32px;
+      --radius-inner: 26px;
+      --radius-pill: 999px;
+
+      --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-outer);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* App Shell Bernuansa Ungu Cerah & Tidak Kaku */
+    .app-container {
+      width: 100%;
+      max-width: 468px;
+      background: var(--bg-shell);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(30, 27, 75, 0.35);
+      padding-bottom: 104px;
+      overflow-x: hidden;
+    }
+
+    /* Dekorasi Gelembung Warna Ungu-Lavender Cerah di Background */
+    .bg-blob-1 {
+      position: absolute;
+      top: -35px;
+      right: -35px;
+      width: 210px;
+      height: 210px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.45) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: stickerFloat 5.2s ease-in-out infinite;
+    }
+
+    .bg-blob-2 {
+      position: absolute;
+      top: 320px;
+      left: -55px;
+      width: 235px;
+      height: 235px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.45) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: stickerFloat 6s ease-in-out infinite reverse;
+    }
+
+    .bg-blob-3 {
+      position: absolute;
+      bottom: 110px;
+      right: -45px;
+      width: 225px;
+      height: 225px;
+      background: radial-gradient(circle, rgba(217, 70, 239, 0.35) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: stickerFloat 5.6s ease-in-out infinite;
+    }
+
+    /* Keyframes Animasi Mengambang Kecepatan Sedang & Stiker */
+    @keyframes barFloatMedium {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes stickerWiggle {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(7deg) scale(1.08); }
+    }
+
+    @keyframes stickerBounce {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-7px) rotate(4deg); }
+    }
+
+    @keyframes stickerFloat {
+      0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) translateX(4px) rotate(5deg); }
+    }
+
+    @keyframes stickerSpinSlow {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.12); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(22deg); }
+      40% { transform: rotate(-10deg); }
+      60% { transform: rotate(20deg); }
+      80% { transform: rotate(-5deg); }
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Gaya Stiker Tempel dengan Border Putih Tebal */
+    .sticker-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 2.5px solid #ffffff;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 5px 12px rgba(30, 27, 75, 0.18);
+      user-select: none;
+    }
+
+    .floating-sticker {
+      position: absolute;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 5px 8px rgba(30, 27, 75, 0.2));
+    }
+
+    .sticker-wiggle {
+      animation: stickerWiggle 2.8s ease-in-out infinite;
+    }
+
+    .sticker-bounce {
+      animation: stickerBounce 3.1s ease-in-out infinite;
+    }
+
+    .sticker-spin {
+      animation: stickerSpinSlow 9s linear infinite;
+    }
+
+    .wave-emoji {
+      display: inline-block;
+      transform-origin: 70% 70%;
+      animation: waveHand 2.2s ease-in-out infinite;
+    }
+
+    /* Bar Atas (Top Header): Gradasi Cerah & Bulat Penuh */
+    .top-header-wrap {
+      padding: 12px 14px 6px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .top-header {
+      background: var(--bar-header-bg);
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 3px solid #ffffff;
+      box-shadow: var(--sticker-shadow);
+      color: #ffffff;
+      animation: barFloatMedium 4.1s ease-in-out infinite;
+      transition: transform 0.3s var(--spring-ease);
+    }
+
+    .top-header:hover {
+      animation-play-state: paused;
+      transform: translateY(-2px);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      background: #fef08a;
+      border: 2.5px solid #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7c3aed;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(30, 27, 75, 0.16);
+      animation: stickerWiggle 3.8s ease-in-out infinite;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 4px rgba(30, 27, 75, 0.2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fef08a;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .date-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #1e1b4b;
+      background: #bae6fd;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #ffffff;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(30, 27, 75, 0.14);
+    }
+
+    .btn-admin-trigger {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      background: #fef08a;
+      color: #7c3aed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s var(--spring-ease), background 0.2s;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(30, 27, 75, 0.16);
+    }
+
+    .btn-admin-trigger:hover {
+      transform: scale(1.12) rotate(8deg);
+      background: #ffffff;
+    }
+
+    .btn-admin-trigger.logged-in {
+      background: #4ade80;
+      color: #064e3b;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      padding: 12px 16px 24px;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tab-section {
+      display: none;
+      animation: tabFadeIn 0.28s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    /* Bar Hero Banner: Cerah Kuning-Biru-Ungu dengan Animasi Mengambang */
+    .hero-card {
+      background: var(--bar-hero-bg);
+      border-radius: var(--radius-card);
+      padding: 20px 20px 0 20px;
+      margin-bottom: 22px;
+      border: 3px solid #ffffff;
+      box-shadow: var(--sticker-shadow);
+      overflow: hidden;
+      position: relative;
+      animation: barFloatMedium 3.9s ease-in-out infinite;
+      animation-delay: 0.2s;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .hero-card:hover {
+      animation-play-state: paused;
+      box-shadow: var(--sticker-shadow-hover);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #7c3aed;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);
+      position: relative;
+    }
+
+    .hero-title {
+      font-size: 25px;
+      font-weight: 800;
+      color: #1e1b4b;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .hero-subtitle {
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: #1e293b;
+      font-weight: 600;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .hero-illustration-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      margin: 0 -6px;
+      position: relative;
+    }
+
+    .hero-illustration-wrap svg {
+      width: 100%;
+      max-width: 295px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 12px rgba(30, 27, 75, 0.12));
+    }
+
+    /* Animasi elemen di dalam SVG ilustrasi */
+    .svg-plane {
+      animation: stickerFloat 3.4s ease-in-out infinite;
+    }
+    .svg-star-1 {
+      transform-origin: 126px 38px;
+      animation: stickerSpinSlow 7s linear infinite;
+    }
+    .svg-star-2 {
+      transform-origin: 278px 78px;
+      animation: stickerWiggle 2.5s ease-in-out infinite;
+    }
+    .svg-pencil {
+      transform-origin: 97px 144px;
+      animation: stickerWiggle 3.1s ease-in-out infinite;
+    }
+
+    /* Bar Papan Pengumuman: Oranye Cerah Solid & Animasi Mengambang */
+    .announcement-board-card {
+      background: var(--bar-announcement-bg);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--sticker-shadow);
+      border: 3px solid var(--bar-announcement-border);
+      margin-bottom: 20px;
+      position: relative;
+      animation: barFloatMedium 4.2s ease-in-out infinite;
+      animation-delay: 0.6s;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .announcement-board-card:hover {
+      animation-play-state: paused;
+      box-shadow: var(--sticker-shadow-hover);
+    }
+
+    .board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .board-title-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .board-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #f97316;
+      border: 2.5px solid #ffffff;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(249, 115, 22, 0.28);
+      animation: stickerWiggle 3.2s ease-in-out infinite;
+    }
+
+    .board-header h2 {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: #7c2d12;
+    }
+
+    .sticker-tag-corner {
+      background: #facc15;
+      color: #713f12;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(30, 27, 75, 0.14);
+      animation: stickerBounce 2.8s ease-in-out infinite;
+    }
+
+    /* Item Pengumuman Putih Cerah dengan Tepi Bulat */
+    .assignment-highlight {
+      background: var(--bar-announcement-item);
+      border: 2.5px solid #fdba74;
+      border-radius: var(--radius-inner);
+      padding: 16px;
+      box-shadow: 0 6px 14px rgba(234, 88, 12, 0.08);
+      margin-bottom: 12px;
+      transition: transform 0.28s var(--spring-ease);
+    }
+
+    .assignment-highlight:hover {
+      transform: translateY(-2px) scale(1.01);
+    }
+
+    .assignment-highlight:last-child {
+      margin-bottom: 0;
+    }
+
+    .assignment-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subject-tag {
+      font-weight: 800;
+      color: #ffffff;
+      background: #ea580c;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .class-tag {
+      color: #9a3412;
+      font-weight: 800;
+      background: #ffedd5;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .assignment-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin-bottom: 6px;
+      line-height: 1.32;
+    }
+
+    .assignment-desc {
+      font-size: 13.2px;
+      line-height: 1.55;
+      color: #1f2937;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.25s var(--spring-ease), box-shadow 0.2s;
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      color: #1e1b4b;
+      box-shadow: 0 4px 0 rgba(30, 27, 75, 0.08);
+    }
+
+    .btn-action.primary-btn {
+      background: #ea580c;
+      color: #ffffff;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 0 rgba(154, 52, 18, 0.25);
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn-action:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    /* Bar Daftar Tugas: Warna Cerah Berbeda Setiap Kartu + Mengambang Sedang */
+    .floating-task-card {
+      border-radius: var(--radius-card);
+      padding: 18px;
+      border: 3px solid #ffffff;
+      margin-bottom: 16px;
+      box-shadow: var(--sticker-shadow);
+      position: relative;
+      animation: barFloatMedium 3.9s ease-in-out infinite;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .floating-task-card:nth-child(2n) {
+      animation-duration: 4.3s;
+      animation-delay: 0.55s;
+    }
+
+    .floating-task-card:nth-child(3n) {
+      animation-duration: 4.1s;
+      animation-delay: 1.1s;
+    }
+
+    .floating-task-card:hover {
+      animation-play-state: paused;
+      box-shadow: var(--sticker-shadow-hover);
+    }
+
+    /* Variasi 1: Biru Langit Cerah */
+    .task-theme-sky {
+      background: var(--task-sky-bg);
+      border-color: var(--task-sky-border);
+    }
+    .task-theme-sky .subject-tag {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .task-theme-sky .class-tag {
+      background: #ffffff;
+      color: #0369a1;
+    }
+    .task-theme-sky .btn-action {
+      border-color: #38bdf8;
+      color: #0c4a6e;
+    }
+    .task-theme-sky .btn-action.primary-btn {
+      background: #0284c7;
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    /* Variasi 2: Hijau Mint Cerah */
+    .task-theme-mint {
+      background: var(--task-mint-bg);
+      border-color: var(--task-mint-border);
+    }
+    .task-theme-mint .subject-tag {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .task-theme-mint .class-tag {
+      background: #ffffff;
+      color: #15803d;
+    }
+    .task-theme-mint .btn-action {
+      border-color: #4ade80;
+      color: #14532d;
+    }
+    .task-theme-mint .btn-action.primary-btn {
+      background: #16a34a;
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    /* Variasi 3: Kuning Matahari Cerah */
+    .task-theme-sunny {
+      background: var(--task-sunny-bg);
+      border-color: var(--task-sunny-border);
+    }
+    .task-theme-sunny .subject-tag {
+      background: #ca8a04;
+      color: #ffffff;
+    }
+    .task-theme-sunny .class-tag {
+      background: #ffffff;
+      color: #854d0e;
+    }
+    .task-theme-sunny .btn-action {
+      border-color: #facc15;
+      color: #713f12;
+    }
+    .task-theme-sunny .btn-action.primary-btn {
+      background: #ca8a04;
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    /* Variasi 4: Pink Permen Karet Cerah */
+    .task-theme-pink {
+      background: var(--task-pink-bg);
+      border-color: var(--task-pink-border);
+    }
+    .task-theme-pink .subject-tag {
+      background: #db2777;
+      color: #ffffff;
+    }
+    .task-theme-pink .class-tag {
+      background: #ffffff;
+      color: #be185d;
+    }
+    .task-theme-pink .btn-action {
+      border-color: #f472b6;
+      color: #831843;
+    }
+    .task-theme-pink .btn-action.primary-btn {
+      background: #db2777;
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    /* Bar Form Absensi: Biru Tosca Cerah & Mengambang Sedang */
+    .absensi-board-card {
+      background: var(--bar-absensi-bg);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow: var(--sticker-shadow);
+      border: 3px solid var(--bar-absensi-border);
+      margin-bottom: 18px;
+      position: relative;
+      animation: barFloatMedium 4.1s ease-in-out infinite;
+      animation-delay: 0.35s;
+    }
+
+    .absensi-board-card:hover {
+      animation-play-state: paused;
+    }
+
+    /* Bar Riwayat Aktivitas: Warna Cerah Berbeda & Mengambang Sedang */
+    .task-item-card {
+      background: var(--bar-history-task);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      border: 3px solid var(--bar-history-task-border);
+      margin-bottom: 14px;
+      box-shadow: var(--sticker-shadow);
+      animation: barFloatMedium 4s ease-in-out infinite;
+      transition: box-shadow 0.28s ease;
+    }
+
+    .task-item-card:nth-child(even) {
+      animation-delay: 0.55s;
+    }
+
+    .task-item-card.history-absensi {
+      background: var(--bar-history-absensi);
+      border-color: var(--bar-history-absensi-border);
+    }
+
+    .task-item-card:hover {
+      animation-play-state: paused;
+      box-shadow: var(--sticker-shadow-hover);
+    }
+
+    /* Bar Panel Admin: Ungu-Indigo Cerah & Mengambang Sedang */
+    .admin-board-card {
+      background: var(--bar-admin-bg);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--sticker-shadow);
+      border: 3px solid var(--bar-admin-border);
+      margin-bottom: 16px;
+      animation: barFloatMedium 4.2s ease-in-out infinite;
+      animation-delay: 0.4s;
+    }
+
+    .admin-board-card:hover {
+      animation-play-state: paused;
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+      border: 2px solid #ffffff;
+    }
+
+    .badge-pending {
+      background: #fef08a;
+      color: #713f12;
+    }
+
+    .badge-done {
+      background: #4ade80;
+      color: #064e3b;
+    }
+
+    .badge-admin {
+      background: #7c3aed;
+      color: #ffffff;
+    }
+
+    /* Section Headers dengan Stiker Judul */
+    .section-header-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      margin-top: 4px;
+    }
+
+    .section-heading {
+      font-size: 20px;
+      font-weight: 800;
+      color: #1e1b4b;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: #312e81;
+      font-weight: 600;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* Forms & File Dropzone Serba Bulat */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #1e1b4b;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      border: 2.5px solid #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      background-color: #ffffff;
+      color: #1e1b4b;
+      box-shadow: 0 4px 10px rgba(30, 27, 75, 0.06);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea.form-control {
+      border-radius: 24px;
+    }
+
+    .form-control::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.18);
+    }
+
+    .file-upload-box {
+      border: 3px dashed #0284c7;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s var(--spring-ease), background 0.2s;
+      position: relative;
+    }
+
+    .file-upload-box:hover {
+      background: #f0f9ff;
+      transform: translateY(-2px) scale(1.01);
+    }
+
+    .file-upload-box input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .file-preview-chip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: #fef08a;
+      border: 2px solid #ffffff;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #713f12;
+      box-shadow: 0 4px 10px rgba(30, 27, 75, 0.1);
+    }
+
+    .file-preview-chip.active {
+      display: flex;
+    }
+
+    /* Pilihan Status Absensi Cerah & Bulat Penuh */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .status-radio {
+      display: none;
+    }
+
+    .status-label {
+      display: block;
+      text-align: center;
+      padding: 11px 8px;
+      border-radius: var(--radius-pill);
+      border: 2.5px solid #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      background: #ffffff;
+      color: #334155;
+      box-shadow: 0 4px 8px rgba(30, 27, 75, 0.08);
+      transition: transform 0.25s var(--spring-ease), background 0.2s, color 0.2s;
+    }
+
+    .status-label:hover {
+      transform: translateY(-2px);
+    }
+
+    #st-hadir:checked + .status-label {
+      background: #22c55e;
+      color: #ffffff;
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 14px rgba(34, 197, 94, 0.35);
+    }
+
+    #st-izin:checked + .status-label {
+      background: #f59e0b;
+      color: #ffffff;
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    #st-sakit:checked + .status-label {
+      background: #f43f5e;
+      color: #ffffff;
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 14px rgba(244, 63, 94, 0.35);
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: var(--radius-pill);
+      border: 3px solid #ffffff;
+      background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+      box-shadow: 0 6px 0 rgba(2, 132, 199, 0.28), 0 10px 20px rgba(2, 132, 199, 0.2);
+      transition: transform 0.25s var(--spring-ease), box-shadow 0.2s;
+    }
+
+    .btn-primary-full:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn-primary-full:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .btn-admin-full {
+      background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+      box-shadow: 0 6px 0 rgba(124, 58, 237, 0.28), 0 10px 20px rgba(124, 58, 237, 0.22);
+    }
+
+    .btn-peach-full {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      box-shadow: 0 6px 0 rgba(234, 88, 12, 0.28), 0 10px 20px rgba(234, 88, 12, 0.22);
+    }
+
+    /* Admin Panel Styling Cerah & Bulat */
+    .admin-banner {
+      background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--sticker-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border: 3px solid #ffffff;
+      animation: barFloatMedium 4s ease-in-out infinite;
+    }
+
+    .admin-subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+      box-shadow: var(--sticker-shadow);
+      border: 2.5px solid #c4b5fd;
+    }
+
+    .admin-subtab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 6px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 800;
+      color: #4b5563;
+      cursor: pointer;
+      transition: all 0.25s var(--spring-ease);
+    }
+
+    .admin-subtab-btn.active {
+      background: #7c3aed;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);
+    }
+
+    .admin-pane {
+      display: none;
+    }
+
+    .admin-pane.active {
+      display: block;
+    }
+
+    .icon-btn-sm {
+      border: 2px solid #ffffff;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.2s var(--spring-ease);
+    }
+
+    .icon-btn-sm:hover {
+      transform: scale(1.07);
+    }
+
+    .btn-edit-sm {
+      background: #fef08a;
+      color: #713f12;
+    }
+
+    .btn-del-sm {
+      background: #fecdd3;
+      color: #9f1239;
+    }
+
+    /* Floating Bottom Navigation Kapsul Bulat Penuh */
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: 12px;
+      width: 100%;
+      max-width: 468px;
+      padding: 0 14px;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .bottom-nav {
+      pointer-events: auto;
+      background: #ffffff;
+      border: 3px solid #a855f7;
+      border-radius: var(--radius-pill);
+      display: flex;
+      justify-content: space-around;
+      gap: 4px;
+      padding: 7px 10px;
+      box-shadow: 0 12px 30px rgba(30, 27, 75, 0.22);
+      animation: barFloatMedium 4.4s ease-in-out infinite;
+      animation-delay: 0.8s;
+    }
+
+    .bottom-nav:hover {
+      animation-play-state: paused;
+    }
+
+    .nav-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border-radius: var(--radius-pill);
+      color: #4b5563;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.28s var(--spring-ease), background 0.25s, color 0.25s;
+    }
+
+    .nav-btn:hover {
+      color: #1e1b4b;
+    }
+
+    .nav-btn[data-target="tab-beranda"].active {
+      background: #f97316;
+      color: #ffffff;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 4px 10px rgba(249, 115, 22, 0.35);
+    }
+
+    .nav-btn[data-target="tab-tugas"].active {
+      background: #0284c7;
+      color: #ffffff;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.35);
+    }
+
+    .nav-btn[data-target="tab-absensi"].active {
+      background: #16a34a;
+      color: #ffffff;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.35);
+    }
+
+    .nav-btn[data-target="tab-riwayat"].active {
+      background: #9333ea;
+      color: #ffffff;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 4px 10px rgba(147, 51, 234, 0.35);
+    }
+
+    .nav-btn[data-target="tab-admin"].active {
+      background: #db2777;
+      color: #ffffff;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 4px 10px rgba(219, 39, 119, 0.35);
+    }
+
+    /* Modal Bulat Penuh */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 27, 75, 0.52);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: linear-gradient(180deg, #fefce8 0%, #f0f9ff 55%, #f5f3ff 100%);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 34px;
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(30, 27, 75, 0.25);
+      border: 3.5px solid #ffffff;
+      animation: slideUp 0.28s var(--spring-ease);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px) scale(0.95); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1e1b4b;
+    }
+
+    .btn-close {
+      background: #fecdd3;
+      border: 2px solid #ffffff;
+      color: #9f1239;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s var(--spring-ease);
+    }
+
+    .btn-close:hover {
+      transform: scale(1.1) rotate(90deg);
+    }
+
+    /* Attachment Pill */
+    .attachment-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 6px 13px;
+      background: #ffffff;
+      color: #1e1b4b;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s var(--spring-ease);
+    }
+
+    .attachment-badge:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    /* Toast Bulat */
+    .toast {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      border: 2.5px solid #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s var(--spring-ease);
+      z-index: 120;
+      box-shadow: 0 12px 26px rgba(30, 27, 75, 0.25);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Dekorasi Gelembung Ungu Cerah di Background -->
+    <div class="bg-blob-1"></div>
+    <div class="bg-blob-2"></div>
+    <div class="bg-blob-3"></div>
+
+    <!-- Bar Atas: Gradasi Cerah Elektrik & Tepi Bulat -->
+    <div class="top-header-wrap">
+      <header class="top-header">
+        <div class="brand-group">
+          <div class="brand-logo">
+            <i data-lucide="book-open" style="width: 20px; height: 20px;"></i>
+          </div>
+          <div class="brand-text">
+            <h1>Ruang Siswa</h1>
+            <p>SMP PGRI Sumberagung</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="date-badge">
+            <i data-lucide="calendar" style="width: 12.5px; height: 12.5px;"></i>
+            <span id="header-date-text">9 Des 2026</span>
+          </div>
+          <button id="header-admin-btn" class="btn-admin-trigger" title="Login Admin / Guru" onclick="handleAdminButtonClick()">
+            <i data-lucide="shield-check" style="width: 16.5px; height: 16.5px;"></i>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- TAB 1: BERANDA -->
+      <section id="tab-beranda" class="tab-section active">
+        <!-- Bar Hero Banner Cerah dengan Stiker Bergerak -->
+        <div class="hero-card">
+          <div class="floating-sticker sticker-bounce" style="top: 14px; right: 16px;">
+            <span class="sticker-badge" style="padding: 6px 11px; background: #facc15; color: #713f12; font-size: 11px; font-weight: 800;">
+              🚀 SEMANGAT!
+            </span>
+          </div>
+
+          <div class="hero-pill">
+            <i data-lucide="sparkles" style="width: 13.5px; height: 13.5px;"></i>
+            <span>Portal pembelajaran</span>
+          </div>
+          <h2 class="hero-title">Selamat belajar! <span class="wave-emoji">👋</span></h2>
+          <p class="hero-subtitle">
+            Baca pengumuman, kerjakan tugas IPS, dan catat kehadiranmu di SMP PGRI Sumberagung.
+          </p>
+
+          <div class="hero-illustration-wrap">
+            <svg viewBox="0 0 360 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="42" y="12" width="276" height="175" rx="34" fill="#FFFFFF" fill-opacity="0.72"/>
+              <path class="svg-star-1" d="M126 30L128.5 35.5L134 38L128.5 40.5L126 46L123.5 40.5L118 38L123.5 35.5L126 30Z" fill="#F59E0B"/>
+              <path class="svg-star-2" d="M278 72L279.8 76.2L284 78L279.8 79.8L278 84L276.2 79.8L272 78L276.2 76.2L278 72Z" fill="#EC4899"/>
+              <circle cx="80" cy="88" r="5" fill="#8B5CF6"/>
+              <g class="svg-plane">
+                <path d="M285 38L306 32L295 49L291 42L285 38Z" fill="#0284C7"/>
+                <path d="M262 56C272 56 280 50 286 43" stroke="#0284C7" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+              </g>
+
+              <ellipse cx="180" cy="192" rx="145" ry="18" fill="#A78BFA" fill-opacity="0.45"/>
+              <rect x="48" y="176" width="264" height="14" rx="7" fill="#FFFFFF"/>
+
+              <!-- Left Student -->
+              <g>
+                <path d="M88 92C88 64 108 46 132 46C156 46 172 64 172 92L176 154H84L88 92Z" fill="#E0F2FE"/>
+                <path d="M106 84C106 69 117 58 131 58C145 58 156 69 156 84C156 99 145 110 131 110C117 110 106 99 106 84Z" fill="#FDBA8C"/>
+                <path d="M105 84C105 67 116 55 131 55C146 55 157 67 157 84C157 74 146 65 131 65C116 65 105 74 105 84Z" fill="#BAE6FD"/>
+                <circle cx="123" cy="84" r="3.2" fill="#1E1B4B"/>
+                <circle cx="141" cy="84" r="3.2" fill="#1E1B4B"/>
+                <circle cx="124" cy="83" r="1" fill="#FFFFFF"/>
+                <circle cx="142" cy="83" r="1" fill="#FFFFFF"/>
+                <ellipse cx="118" cy="91" rx="4" ry="2.2" fill="#FB7185" fill-opacity="0.7"/>
+                <ellipse cx="146" cy="91" rx="4" ry="2.2" fill="#FB7185" fill-opacity="0.7"/>
+                <path d="M128 95C130 98 135 98 137 95" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+                <path d="M92 122C92 112 106 108 131 108C156 108 168 112 168 122L172 176H88L92 122Z" fill="#FFFFFF"/>
+                <path d="M102 98C108 114 120 124 132 124C144 124 155 114 160 98L164 134C152 142 112 142 98 134L102 98Z" fill="#BAE6FD"/>
+                <rect x="86" y="138" width="46" height="14" rx="7" fill="#FDBA8C"/>
+                <rect class="svg-pencil" x="94" y="128" width="6" height="32" rx="3" transform="rotate(-24 94 128)" fill="#F97316"/>
+              </g>
+
+              <!-- Right Student -->
+              <g>
+                <path d="M196 76C194 56 210 42 232 42C252 42 266 56 264 78C262 66 250 58 232 58C214 58 200 66 196 76Z" fill="#1E1B4B"/>
+                <path d="M202 82C202 67 214 56 229 56C244 56 256 67 256 82C256 97 244 109 229 109C214 109 202 97 202 82Z" fill="#FDBA8C"/>
+                <circle cx="218" cy="82" r="3.2" fill="#1E1B4B"/>
+                <circle cx="236" cy="82" r="3.2" fill="#1E1B4B"/>
+                <circle cx="219" cy="81" r="1" fill="#FFFFFF"/>
+                <circle cx="237" cy="81" r="1" fill="#FFFFFF"/>
+                <path d="M221 94C224 99 231 99 234 94H221Z" fill="#9A3412"/>
+                <path d="M190 120C190 110 206 106 229 106C252 106 268 110 268 120L272 176H186L190 120Z" fill="#FFFFFF"/>
+                <path d="M225 116H233L235 148L229 154L223 148L225 116Z" fill="#7C3AED"/>
+                <path d="M196 132L174 152L184 160L210 142" fill="#FDBA8C"/>
+              </g>
+
+              <!-- Books & Cup Cerah -->
+              <rect x="64" y="164" width="54" height="12" rx="6" fill="#7C3AED"/>
+              <rect x="68" y="152" width="50" height="12" rx="6" fill="#F97316"/>
+              <path d="M126 156C146 150 166 153 180 162C194 153 214 150 234 156L238 178C216 172 195 174 180 182C165 174 144 172 122 178L126 156Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.2"/>
+              <rect x="192" y="167" width="4" height="7" rx="2" fill="#0284C7"/>
+              <rect x="198" y="164" width="4" height="10" rx="2" fill="#EC4899"/>
+              <rect x="204" y="161" width="4" height="13" rx="2" fill="#F97316"/>
+              <rect x="266" y="136" width="6" height="22" rx="3" transform="rotate(-12 266 136)" fill="#0284C7"/>
+              <rect x="276" y="133" width="6" height="24" rx="3" transform="rotate(8 276 133)" fill="#EC4899"/>
+              <rect x="264" y="152" width="28" height="24" rx="8" fill="#FACC15"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Bar Papan Pengumuman Cerah dengan Stiker -->
+        <div class="announcement-board-card">
+          <div class="board-header">
+            <div class="board-title-group">
+              <div class="board-icon">
+                <i data-lucide="megaphone" style="width: 20px; height: 20px;"></i>
+              </div>
+              <h2>Papan pengumuman</h2>
+            </div>
+            <span class="sticker-tag-corner">📌 INFO IPS</span>
+          </div>
+
+          <div id="announcement-board-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TUGAS -->
+      <section id="tab-tugas" class="tab-section">
+        <div class="section-header-wrap">
+          <h2 class="section-heading">Daftar Tugas IPS</h2>
+          <span class="sticker-badge sticker-wiggle" style="padding: 5px 12px; background: #fef08a; color: #713f12; font-size: 11px; font-weight: 800;">
+            🌍 MAPEL IPS
+          </span>
+        </div>
+        <p class="section-sub">Unduh lembar kerja IPS dan unggah jawabanmu (foto JPG/PNG, PDF, Word, dll).</p>
+        <div id="task-list-container"></div>
+      </section>
+
+      <!-- TAB 3: ABSENSI -->
+      <section id="tab-absensi" class="tab-section">
+        <div class="section-header-wrap">
+          <h2 class="section-heading">Catat Kehadiran</h2>
+          <span class="sticker-badge sticker-bounce" style="padding: 5px 12px; background: #bbf7d0; color: #14532d; font-size: 11px; font-weight: 800;">
+            ✅ ABSEN HARIAN
+          </span>
+        </div>
+        <p class="section-sub">Isi presensi harian siswa SMP PGRI Sumberagung.</p>
+
+        <div class="absensi-board-card">
+          <form id="attendance-form" onsubmit="submitAttendance(event)">
+            <div class="form-group">
+              <label class="form-label" for="student-name">Nama Lengkap Siswa</label>
+              <input type="text" id="student-name" class="form-control" placeholder="Contoh: Raka Pratama" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="student-class">Kelas</label>
+              <select id="student-class" class="form-control" required>
+                <option value="Kelas VII">Kelas VII</option>
+                <option value="Kelas VIII">Kelas VIII</option>
+                <option value="Kelas IX">Kelas IX</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Status Kehadiran</label>
+              <div class="status-grid">
+                <div>
+                  <input type="radio" name="status" id="st-hadir" value="Hadir" class="status-radio" checked />
+                  <label for="st-hadir" class="status-label">Hadir</label>
+                </div>
+                <div>
+                  <input type="radio" name="status" id="st-izin" value="Izin" class="status-radio" />
+                  <label for="st-izin" class="status-label">Izin</label>
+                </div>
+                <div>
+                  <input type="radio" name="status" id="st-sakit" value="Sakit" class="status-radio" />
+                  <label for="st-sakit" class="status-label">Sakit</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="attendance-note">Catatan (Opsional)</label>
+              <input type="text" id="attendance-note" class="form-control" placeholder="Keterangan tambahan jika izin/sakit" />
+            </div>
+
+            <button type="submit" class="btn-primary-full">
+              <i data-lucide="check-circle" style="width: 17px; height: 17px;"></i>
+              <span>Simpan Kehadiran</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 4: RIWAYAT -->
+      <section id="tab-riwayat" class="tab-section">
+        <div class="section-header-wrap">
+          <h2 class="section-heading">Riwayat Aktivitas</h2>
+          <span class="sticker-badge sticker-wiggle" style="padding: 5px 12px; background: #fbcfe8; color: #831843; font-size: 11px; font-weight: 800;">
+            ⭐ JEJAK BELAJAR
+          </span>
+        </div>
+        <p class="section-sub">Catatan pengiriman tugas IPS, lampiran file, dan presensi siswa.</p>
+        <div id="history-list-container"></div>
+      </section>
+
+      <!-- TAB 5: PANEL ADMIN -->
+      <section id="tab-admin" class="tab-section">
+        <div class="admin-banner">
+          <div>
+            <span style="font-size:10.5px; font-weight:800; color:#fef08a; text-transform:uppercase; letter-spacing:0.05em;">Panel Kontrol Guru IPS</span>
+            <h2 style="font-size:17.5px; font-weight:800; margin-top:2px; color:#ffffff;">Admin Ruang Siswa 🛡️</h2>
+          </div>
+          <button onclick="logoutAdmin()" style="background:#ffffff; border:2px solid #fef08a; color:#7c3aed; padding:8px 14px; border-radius:999px; font-size:12px; font-weight:800; cursor:pointer; display:flex; align-items:center; gap:5px; transition:transform 0.2s;">
+            <i data-lucide="log-out" style="width:14px; height:14px;"></i>
+            <span>Keluar</span>
+          </button>
+        </div>
+
+        <div class="admin-subtabs">
+          <button class="admin-subtab-btn active" onclick="switchAdminPane('pane-tugas', this)">Kelola Tugas</button>
+          <button class="admin-subtab-btn" onclick="switchAdminPane('pane-pengumuman', this)">Pengumuman</button>
+          <button class="admin-subtab-btn" onclick="switchAdminPane('pane-absensi', this)">Data & Jawaban</button>
+        </div>
+
+        <div id="pane-tugas" class="admin-pane active">
+          <div class="admin-board-card">
+            <h3 id="admin-task-form-title" style="font-size:15.5px; font-weight:800; margin-bottom:12px; color:#1e1b4b;">+ Tambah Tugas IPS Baru</h3>
+            <form id="admin-task-form" onsubmit="saveAdminTask(event)">
+              <input type="hidden" id="edit-task-id" value="" />
+              <div class="form-group">
+                <label class="form-label">Mata Pelajaran</label>
+                <input type="text" id="admin-task-subject" class="form-control" value="Tugas IPS" placeholder="Contoh: Tugas IPS" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Kelas</label>
+                <select id="admin-task-grade" class="form-control">
+                  <option value="Kelas VII">Kelas VII</option>
+                  <option value="Kelas VIII">Kelas VIII</option>
+                  <option value="Kelas IX">Kelas IX</option>
+                  <option value="Semua Kelas">Semua Kelas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Judul Tugas</label>
+                <input type="text" id="admin-task-title" class="form-control" placeholder="Contoh: Kebutuhan atau keinginan?" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Instruksi / Deskripsi Tugas</label>
+                <textarea id="admin-task-desc" class="form-control" rows="3" placeholder="Tuliskan petunjuk pengerjaan tugas IPS..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Lampiran File Tugas (PDF, JPG, PNG, DOC, dll - Opsional)</label>
+                <div class="file-upload-box">
+                  <input type="file" id="admin-task-file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt" onchange="handleFileSelect(this, 'admin-file-chip', 'admin-file-name')" />
+                  <i data-lucide="upload-cloud" style="width: 22px; height: 22px; color: #7c3aed; margin-bottom: 4px;"></i>
+                  <p style="font-size: 12.5px; font-weight: 800; color: #1e1b4b;">Pilih atau tarik file lembar tugas</p>
+                  <p style="font-size: 11px; color: #4b5563; margin-top: 2px;">Mendukung PDF, JPG, PNG, DOCX (Maks. 2,5MB)</p>
+                </div>
+                <div id="admin-file-chip" class="file-preview-chip">
+                  <span id="admin-file-name">file.pdf</span>
+                  <button type="button" onclick="clearFileInput('admin-task-file', 'admin-file-chip')" style="background:none; border:none; color:#be123c; font-weight:800; cursor:pointer;">✕</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Teks Soal Cadangan (Jika tidak melampirkan file)</label>
+                <textarea id="admin-task-worksheet" class="form-control" rows="2" placeholder="Soal tertulis jika tidak mengunggah file PDF/JPG..."></textarea>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="submit" class="btn-primary-full btn-admin-full" style="margin-top:0;">
+                  <i data-lucide="save" style="width:16px; height:16px;"></i>
+                  <span id="admin-task-submit-label">Simpan Tugas</span>
+                </button>
+                <button type="button" id="btn-cancel-edit" onclick="resetAdminTaskForm()" style="display:none; padding:0 16px; border-radius:999px; border:2.5px solid #ffffff; background:#fef08a; color:#713f12; font-weight:800; cursor:pointer;">Batal</button>
+              </div>
+            </form>
+          </div>
+
+          <h3 style="font-size:15px; font-weight:800; margin-bottom:10px; color:#1e1b4b;">Daftar Tugas IPS Aktif</h3>
+          <div id="admin-task-list"></div>
+        </div>
+
+        <div id="pane-pengumuman" class="admin-pane">
+          <div class="announcement-board-card">
+            <h3 style="font-size:15.5px; font-weight:800; margin-bottom:12px; color:#7c2d12;">📢 Buat Papan Pengumuman</h3>
+            <form onsubmit="saveAnnouncement(event)">
+              <div class="form-group">
+                <label class="form-label">Label / Kategori</label>
+                <input type="text" id="ann-category" class="form-control" value="Tugas IPS" placeholder="Contoh: Tugas IPS" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Target Kelas</label>
+                <input type="text" id="ann-target" class="form-control" placeholder="Contoh: Kelas VII / Semua Siswa" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Judul Pengumuman</label>
+                <input type="text" id="ann-title" class="form-control" placeholder="Judul pengumuman utama..." required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Isi Pengumuman</label>
+                <textarea id="ann-desc" class="form-control" rows="3" placeholder="Tulis isi pengumuman lengkap..." required></textarea>
+              </div>
+              <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+                <input type="checkbox" id="ann-has-task-btn" checked style="width:17px; height:17px; accent-color:#ea580c;" />
+                <label for="ann-has-task-btn" style="font-size:12.5px; font-weight:700; color:#1e1b4b;">Tampilkan tombol Unduh & Kirim Jawaban</label>
+              </div>
+              <button type="submit" class="btn-primary-full btn-peach-full">
+                <i data-lucide="megaphone" style="width:16px; height:16px;"></i>
+                <span>Publikasikan ke Papan Pengumuman</span>
+              </button>
+            </form>
+          </div>
+
+          <h3 style="font-size:15px; font-weight:800; margin-bottom:10px; color:#1e1b4b;">Pengumuman Tampil di Beranda</h3>
+          <div id="admin-announcement-list"></div>
+        </div>
+
+        <div id="pane-absensi" class="admin-pane">
+          <div class="absensi-board-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="font-size:15px; font-weight:800; color:#1e1b4b;">Rekap Kehadiran Siswa</h3>
+              <span id="attendance-count-badge" class="badge-status badge-admin">0 Data</span>
+            </div>
+            <div id="admin-attendance-list"></div>
+          </div>
+
+          <div class="admin-board-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="font-size:15px; font-weight:800; color:#1e1b4b;">Jawaban & File Tugas Masuk</h3>
+              <span id="submission-count-badge" class="badge-status badge-done">0 Jawaban</span>
+            </div>
+            <div id="admin-submission-list"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Navigation Kapsul Bulat Penuh -->
+    <div class="bottom-nav-wrap">
+      <nav class="bottom-nav" aria-label="Navigasi Utama">
+        <button class="nav-btn active" data-target="tab-beranda" onclick="switchTab('tab-beranda', this)">
+          <i data-lucide="home" style="width: 19.5px; height: 19.5px;"></i>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-btn" data-target="tab-tugas" onclick="switchTab('tab-tugas', this)">
+          <i data-lucide="book-open" style="width: 19.5px; height: 19.5px;"></i>
+          <span>Tugas</span>
+        </button>
+        <button class="nav-btn" data-target="tab-absensi" onclick="switchTab('tab-absensi', this)">
+          <i data-lucide="calendar-check" style="width: 19.5px; height: 19.5px;"></i>
+          <span>Absensi</span>
+        </button>
+        <button class="nav-btn" data-target="tab-riwayat" onclick="switchTab('tab-riwayat', this)">
+          <i data-lucide="history" style="width: 19.5px; height: 19.5px;"></i>
+          <span>Riwayat</span>
+        </button>
+        <button id="nav-admin-btn" class="nav-btn admin-nav" data-target="tab-admin" onclick="switchTab('tab-admin', this)" style="display:none;">
+          <i data-lucide="shield-check" style="width: 19.5px; height: 19.5px;"></i>
+          <span>Admin</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Modal Login Admin -->
+  <div id="admin-login-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="width:40px; height:40px; border-radius:50%; background:#e9d5ff; border:2px solid #ffffff; color:#7c3aed; display:flex; align-items:center; justify-content:center;">
+            <i data-lucide="lock" style="width:18px; height:18px;"></i>
+          </div>
+          <div>
+            <h3>Login Akun Admin</h3>
+            <p style="font-size:11.5px; color:#4b5563; font-weight:600;">SMP PGRI Sumberagung</p>
+          </div>
+        </div>
+        <button class="btn-close" onclick="closeAdminLoginModal()">
+          <i data-lucide="x" style="width: 17px; height: 17px;"></i>
+        </button>
+      </div>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Username Admin / Guru</label>
+          <input type="text" id="admin-username" class="form-control" placeholder="admin" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="admin-password" class="form-control" placeholder="••••••" required />
+        </div>
+        <div style="background:#e9d5ff; padding:10px 14px; border-radius:20px; border:2px solid #ffffff; font-size:11.5px; color:#4c1d95; margin-bottom:12px;">
+          Info Login Default: Username <strong>admin</strong> | Password <strong>pgri2026</strong>
+        </div>
+        <button type="submit" class="btn-primary-full btn-admin-full">
+          <i data-lucide="log-in" style="width: 16.5px; height: 16.5px;"></i>
+          <span>Masuk ke Panel Admin</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Kirim Jawaban -->
+  <div id="submit-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Kirim Jawaban Tugas</h3>
+        <button class="btn-close" onclick="closeSubmitModal()">
+          <i data-lucide="x" style="width: 17px; height: 17px;"></i>
+        </button>
+      </div>
+      <form onsubmit="handleTaskSubmission(event)">
+        <div class="form-group">
+          <label class="form-label">Judul Tugas</label>
+          <input type="text" id="modal-task-title" class="form-control" readonly style="background:#e0f2fe; font-weight:800;" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nama & Kelas Siswa</label>
+          <input type="text" id="modal-student-info" class="form-control" placeholder="Contoh: Raka Pratama - VII A" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Upload File Jawaban (JPG, PNG, PDF, DOCX, dll)</label>
+          <div class="file-upload-box">
+            <input type="file" id="student-answer-file" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt" onchange="handleFileSelect(this, 'student-file-chip', 'student-file-name')" />
+            <i data-lucide="file-up" style="width: 22px; height: 22px; color: #0284c7; margin-bottom: 4px;"></i>
+            <p style="font-size: 12.5px; font-weight: 800; color: #1e1b4b;">Ketuk untuk pilih foto / file tugas</p>
+            <p style="font-size: 11px; color: #4b5563; margin-top: 2px;">Format: JPG, PNG, PDF, Word, Excel (Maks. 2,5MB)</p>
+          </div>
+          <div id="student-file-chip" class="file-preview-chip">
+            <span id="student-file-name">jawaban.jpg</span>
+            <button type="button" onclick="clearFileInput('student-answer-file', 'student-file-chip')" style="background:none; border:none; color:#be123c; font-weight:800; cursor:pointer;">✕</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Catatan / Jawaban Tertulis</label>
+          <textarea id="modal-answer-text" class="form-control" rows="3" placeholder="Tuliskan jawaban atau keterangan tambahan..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary-full">
+          <i data-lucide="send" style="width: 16px; height: 16px;"></i>
+          <span>Kirim Jawaban</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Inisialisasi ikon Lucide dengan pengecekan aman
+    function refreshIcons() {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    }
+
+    // Tugas bawaan khusus mata pelajaran IPS saja
+    const defaultTasks = [
+      {
+        id: 'task-ips-1',
+        subject: 'Tugas IPS',
+        grade: 'Kelas VII',
+        title: 'Kebutuhan atau keinginan?',
+        desc: 'Bantu Raka menyusun uang saku. Unduh lembar latihan, pilih pengeluaran yang perlu didahulukan, lalu jelaskan alasanmu.',
+        worksheet: '1. Kelompokkan pengeluaran Raka (Buku tulis, Minuman boba, Ongkos sekolah, Gantungan kunci) ke dalam Kebutuhan atau Keinginan.\n2. Jelaskan alasan prioritasmu berdasarkan skala prioritas kebutuhan!',
+        fileData: null,
+        fileName: null
+      },
+      {
+        id: 'task-ips-2',
+        subject: 'Tugas IPS',
+        grade: 'Kelas VII',
+        title: 'Aktivitas Ekonomi Masyarakat',
+        desc: 'Amati kegiatan produksi, distribusi, dan konsumsi di lingkungan sekitar rumahmu dan tuliskan contoh nyatanya.',
+        worksheet: '1. Sebutkan masing-masing 2 contoh kegiatan produksi, distribusi, dan konsumsi yang ada di desa/kelurahanmu.\n2. Jelaskan peran pelaku ekonomi dalam kegiatan tersebut!',
+        fileData: null,
+        fileName: null
+      }
+    ];
+
+    const defaultAnnouncements = [
+      {
+        id: 'ann-ips-1',
+        category: 'Tugas IPS',
+        target: 'Kelas VII',
+        title: 'Kebutuhan atau keinginan?',
+        desc: 'Bantu Raka menyusun uang saku. Unduh lembar latihan, pilih pengeluaran yang perlu didahulukan, lalu jelaskan alasanmu.',
+        hasTaskBtn: true
+      }
+    ];
+
+    let tasksData = JSON.parse(localStorage.getItem('pgri_tasks_ips_v8')) || defaultTasks;
+    let announcementsData = JSON.parse(localStorage.getItem('pgri_announcements_ips_v8')) || defaultAnnouncements;
+    let submittedTasks = JSON.parse(localStorage.getItem('ruang_siswa_tasks_ips_v8')) || [];
+    let attendanceLogs = JSON.parse(localStorage.getItem('ruang_siswa_attendance')) || [];
+    let isAdminLoggedIn = sessionStorage.getItem('pgri_admin_logged') === 'true';
+    let adminSubmissions = [], adminAttendance = [];
+    const ADMIN_KEY = 'pgri2026'; // dipakai sebagai x-admin-pin, harus sama dengan ADMIN_PIN di server
+
+    function saveDataToStorage() {
+      try {
+        localStorage.setItem('pgri_tasks_ips_v8', JSON.stringify(tasksData));
+        localStorage.setItem('pgri_announcements_ips_v8', JSON.stringify(announcementsData));
+      } catch (err) {
+        showToast('Ukuran file terlalu besar untuk penyimpanan browser!');
+      }
+      pushLmsRemote();
+    }
+
+    // Simpan tugas dan pengumuman ke server (sumber utama, dibaca semua siswa)
+    async function pushLmsRemote() {
+      try {
+        const r = await fetch('/api/admin/lms', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-admin-pin': ADMIN_KEY },
+          body: JSON.stringify({ tasks: tasksData, announcements: announcementsData })
+        });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error);
+      } catch (err) {
+        showToast('Gagal menyimpan ke server: ' + err.message);
+      }
+    }
+
+    // Ambil tugas dan pengumuman terbaru dari server (untuk semua siswa)
+    async function loadRemoteData() {
+      try {
+        const r = await fetch('/api/lms/data', { cache: 'no-store' });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error);
+        if (Array.isArray(d.tasks)) tasksData = d.tasks;
+        if (Array.isArray(d.announcements)) announcementsData = d.announcements;
+      } catch (err) {
+        showToast('Gagal memuat data dari server: ' + err.message);
+      }
+    }
+
+    // Ambil jawaban dan absensi siswa dari server (hanya admin)
+    async function loadAdminLms() {
+      renderAdminPanels();
+      if (!isAdminLoggedIn) return;
+      try {
+        const r = await fetch('/api/admin/lms', { cache: 'no-store', headers: { 'x-admin-pin': ADMIN_KEY } });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error);
+        adminSubmissions = d.submissions || [];
+        adminAttendance = d.attendance || [];
+        renderAdminPanels();
+      } catch (err) {
+        showToast('Gagal memuat jawaban: ' + err.message);
+      }
+    }
+
+    function updateHeaderDate() {
+      const dateEl = document.getElementById('header-date-text');
+      if (!dateEl) return;
+      const now = new Date();
+      dateEl.textContent = now.toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    async function initApp() {
+      updateHeaderDate();
+      updateAdminUIState();
+      renderAnnouncementsBoard();
+      renderTasks();
+      refreshIcons();
+      await loadRemoteData();
+      renderAnnouncementsBoard();
+      renderTasks();
+      refreshIcons();
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        if (file.size > 2.5 * 1024 * 1024) {
+          reject(new Error('Ukuran file maksimal 2.5 MB'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function handleFileSelect(inputEl, chipId, nameId) {
+      const chip = document.getElementById(chipId);
+      const nameLabel = document.getElementById(nameId);
+      if (inputEl.files && inputEl.files[0]) {
+        const file = inputEl.files[0];
+        const sizeKB = Math.round(file.size / 1024);
+        nameLabel.textContent = `${file.name} (${sizeKB} KB)`;
+        chip.classList.add('active');
+      } else {
+        chip.classList.remove('active');
+      }
+    }
+
+    function clearFileInput(inputId, chipId) {
+      document.getElementById(inputId).value = '';
+      document.getElementById(chipId).classList.remove('active');
+    }
+
+    function downloadBase64File(base64Data, fileName) {
+      const a = document.createElement('a');
+      a.href = base64Data;
+      a.download = fileName || 'lampiran_tugas_ips';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Mengunduh file: ' + fileName);
+    }
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+      const targetSec = document.getElementById(tabId);
+      if (targetSec) targetSec.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      if (tabId === 'tab-beranda') renderAnnouncementsBoard();
+      if (tabId === 'tab-tugas') renderTasks();
+      if (tabId === 'tab-riwayat') renderHistory();
+      if (tabId === 'tab-admin') loadAdminLms();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function handleAdminButtonClick() {
+      if (isAdminLoggedIn) {
+        switchTab('tab-admin', document.getElementById('nav-admin-btn'));
+      } else {
+        document.getElementById('admin-login-modal').classList.add('open');
+      }
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('admin-login-modal').classList.remove('open');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('admin-username').value.trim();
+      const pass = document.getElementById('admin-password').value.trim();
+
+      if (user === 'admin' && pass === 'pgri2026') {
+        isAdminLoggedIn = true;
+        sessionStorage.setItem('pgri_admin_logged', 'true');
+        closeAdminLoginModal();
+        updateAdminUIState();
+        showToast('Berhasil masuk sebagai Admin!');
+        switchTab('tab-admin', document.getElementById('nav-admin-btn'));
+      } else {
+        showToast('Username atau Password salah!');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      sessionStorage.removeItem('pgri_admin_logged');
+      updateAdminUIState();
+      switchTab('tab-beranda', document.querySelector('[data-target="tab-beranda"]'));
+      showToast('Keluar dari mode Admin');
+    }
+
+    function updateAdminUIState() {
+      const navAdmin = document.getElementById('nav-admin-btn');
+      const headerBtn = document.getElementById('header-admin-btn');
+      if (isAdminLoggedIn) {
+        navAdmin.style.display = 'flex';
+        headerBtn.classList.add('logged-in');
+      } else {
+        navAdmin.style.display = 'none';
+        headerBtn.classList.remove('logged-in');
+      }
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function renderAnnouncementsBoard() {
+      const container = document.getElementById('announcement-board-list');
+      if (announcementsData.length === 0) {
+        container.innerHTML = `<p style="font-size:13px; color:#7c2d12; font-weight:600; text-align:center; padding:16px;">Belum ada pengumuman terbaru.</p>`;
+        return;
+      }
+
+      container.innerHTML = announcementsData.map(ann => `
+        <div class="assignment-highlight">
+          <div class="assignment-meta">
+            <span class="subject-tag">${ann.category}</span>
+            <span style="color:#fdba74;">•</span>
+            <span class="class-tag">${ann.target}</span>
+          </div>
+          <h3 class="assignment-title">${ann.title}</h3>
+          <p class="assignment-desc">${ann.desc}</p>
+          ${ann.hasTaskBtn ? `
+            <div class="action-row">
+              <button class="btn-action" onclick="downloadWorksheet('${escapeAttr(ann.title)}', '${escapeAttr(ann.category)}')">
+                <i data-lucide="download" style="width: 14.5px; height: 14.5px;"></i>
+                <span>Unduh lembar tugas</span>
+              </button>
+              <button class="btn-action primary-btn" onclick="openSubmitModal('${escapeAttr(ann.category)} - ${escapeAttr(ann.title)}')">
+                <i data-lucide="edit-3" style="width: 14.5px; height: 14.5px;"></i>
+                <span>Kirim jawaban</span>
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+      refreshIcons();
+    }
+
+    function renderTasks() {
+      const container = document.getElementById('task-list-container');
+      const themeClasses = ['task-theme-sky', 'task-theme-mint', 'task-theme-sunny', 'task-theme-pink'];
+      const stickerIcons = ['🌍', '📊', '🧭', '🗺️'];
+
+      if (tasksData.length === 0) {
+        container.innerHTML = `
+          <div class="floating-task-card task-theme-sky" style="text-align:center; padding:26px 18px;">
+            <p style="font-weight:800; color:#1e1b4b; margin-bottom:4px;">Belum ada tugas IPS aktif</p>
+            <p style="font-size:12.5px; color:#1e293b;">Tugas IPS terbaru akan muncul di sini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = tasksData.map((task, idx) => {
+        const isDone = submittedTasks.some(s => s.title.includes(task.title));
+        const themeClass = themeClasses[idx % themeClasses.length];
+        const stickerIcon = stickerIcons[idx % stickerIcons.length];
+        return `
+          <div class="floating-task-card ${themeClass}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:6px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="subject-tag">${task.subject}</span>
+                <span class="class-tag">${task.grade}</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="badge-status ${isDone ? 'badge-done' : 'badge-pending'}">
+                  ${isDone ? '✓ Sudah Dikirim' : 'Belum Selesai'}
+                </span>
+                <span class="sticker-badge sticker-wiggle" style="width:30px; height:30px; font-size:14px;">${stickerIcon}</span>
+              </div>
+            </div>
+            <h3 class="assignment-title">${task.title}</h3>
+            <p class="assignment-desc" style="margin-bottom:${task.fileName ? '8px' : '14px'};">${task.desc}</p>
+            ${task.fileName ? `
+              <div style="margin-bottom:12px;">
+                <span class="attachment-badge" onclick="downloadWorksheetById('${task.id}')">
+                  <i data-lucide="paperclip" style="width:13px; height:13px;"></i>
+                  Lampiran: ${task.fileName}
+                </span>
+              </div>
+            ` : ''}
+            <div class="action-row">
+              <button class="btn-action" onclick="downloadWorksheetById('${task.id}')">
+                <i data-lucide="download" style="width: 14.5px; height: 14.5px;"></i>
+                <span>Unduh tugas</span>
+              </button>
+              <button class="btn-action primary-btn" onclick="openSubmitModal('${escapeAttr(task.subject)} - ${escapeAttr(task.title)}')">
+                <i data-lucide="upload" style="width: 14.5px; height: 14.5px;"></i>
+                <span>Kirim jawaban</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      refreshIcons();
+    }
+
+    function downloadWorksheetById(taskId) {
+      const task = tasksData.find(t => t.id === taskId);
+      if (!task) return;
+      if (task.fileData && task.fileName) {
+        downloadBase64File(task.fileData, task.fileName);
+        return;
+      }
+      generateTxtFile(task.title, task.subject, task.grade, task.worksheet || task.desc);
+    }
+
+    function downloadWorksheet(title, subject) {
+      const matchedTask = tasksData.find(t => t.title.toLowerCase() === title.toLowerCase());
+      if (matchedTask && matchedTask.fileData && matchedTask.fileName) {
+        downloadBase64File(matchedTask.fileData, matchedTask.fileName);
+        return;
+      }
+      const bodyText = matchedTask && matchedTask.worksheet
+        ? matchedTask.worksheet
+        : '1. Bacalah instruksi pada papan pengumuman.\n2. Kerjakan soal IPS dengan teliti dan tuliskan alasanmu.';
+      generateTxtFile(title, subject || 'Tugas IPS', 'Kelas VII', bodyText);
+    }
+
+    function generateTxtFile(title, subject, grade, bodyText) {
+      const content = [
+        'LEMBAR LATIHAN SISWA IPS - SMP PGRI SUMBERAGUNG',
+        '===============================================',
+        'Mata Pelajaran : ' + subject + ' (' + grade + ')',
+        'Judul Tugas    : ' + title,
+        '',
+        'Petunjuk & Soal:',
+        bodyText,
+        '',
+        'Nama Siswa : _______________________',
+        'Kelas      : _______________________'
+      ].join('\n');
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Lembar_Tugas_${title.replace(/[^a-zA-Z0-9]/g, '_')}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Lembar tugas IPS berhasil diunduh!');
+    }
+
+    function openSubmitModal(taskTitle) {
+      document.getElementById('modal-task-title').value = taskTitle;
+      clearFileInput('student-answer-file', 'student-file-chip');
+      document.getElementById('submit-modal').classList.add('open');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.remove('open');
+    }
+
+    async function handleTaskSubmission(e) {
+      e.preventDefault();
+      const title = document.getElementById('modal-task-title').value;
+      const student = document.getElementById('modal-student-info').value.trim();
+      const answer = document.getElementById('modal-answer-text').value.trim();
+      const fileInput = document.getElementById('student-answer-file');
+
+      let fileData = null;
+      let fileName = null;
+
+      if (fileInput.files && fileInput.files[0]) {
+        try {
+          fileName = fileInput.files[0].name;
+          fileData = await readFileAsBase64(fileInput.files[0]);
+        } catch (err) {
+          showToast(err.message || 'Gagal membaca file lampiran');
+          return;
+        }
+      }
+
+      const now = new Date();
+      const timeStr = now.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+      try {
+        const r = await fetch('/api/lms/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title, student, answer, fileName, fileData, time: timeStr })
+        });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error);
+      } catch (err) {
+        showToast('Gagal mengirim jawaban: ' + err.message);
+        return;
+      }
+
+      // Salinan lokal untuk riwayat siswa di perangkat ini
+      submittedTasks.unshift({ type: 'Tugas', title, student, answer, fileName, fileData, timestamp: now.getTime(), time: timeStr });
+      try {
+        localStorage.setItem('ruang_siswa_tasks_ips_v8', JSON.stringify(submittedTasks));
+      } catch (err) {
+        submittedTasks.shift();
+        showToast('Jawaban terkirim, tapi riwayat lokal penuh');
+      }
+
+      document.getElementById('modal-answer-text').value = '';
+      clearFileInput('student-answer-file', 'student-file-chip');
+      closeSubmitModal();
+      showToast('Jawaban tugas IPS berhasil dikirim!');
+      renderTasks();
+    }
+
+    async function submitAttendance(e) {
+      e.preventDefault();
+      const name = document.getElementById('student-name').value.trim();
+      const kelas = document.getElementById('student-class').value;
+      const status = document.querySelector('input[name="status"]:checked').value;
+      const note = document.getElementById('attendance-note').value.trim();
+
+      const now = new Date();
+      const timeStr = now.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+      const studentLabel = `${name} (${kelas})`;
+      try {
+        const r = await fetch('/api/lms/attendance', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ student: studentLabel, status, note, time: timeStr })
+        });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error);
+      } catch (err) {
+        showToast('Gagal mengirim absensi: ' + err.message);
+        return;
+      }
+
+      attendanceLogs.unshift({ type: 'Absensi', student: studentLabel, status, note: note || '-', timestamp: now.getTime(), time: timeStr });
+      localStorage.setItem('ruang_siswa_attendance', JSON.stringify(attendanceLogs));
+      document.getElementById('attendance-form').reset();
+      showToast(`Presensi ${status} tercatat!`);
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('history-list-container');
+      const indexedTasks = submittedTasks.map((item, idx) => ({ ...item, subIdx: idx }));
+      const allLogs = [...indexedTasks, ...attendanceLogs].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+      if (allLogs.length === 0) {
+        container.innerHTML = `
+          <div class="task-item-card" style="text-align:center; padding:28px 18px;">
+            <p style="font-weight:800; margin-bottom:4px; color:#1e1b4b;">Belum ada riwayat aktivitas</p>
+            <p style="font-size:12.5px; color:#312e81;">Tugas IPS yang dikirim dan absensi akan muncul di sini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = allLogs.map(item => `
+        <div class="task-item-card ${item.type === 'Absensi' ? 'history-absensi' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge-status ${item.type === 'Tugas' ? 'badge-admin' : 'badge-done'}">${item.type}</span>
+            <span style="font-size:11px; color:#374151; font-weight:700;">${item.time}</span>
+          </div>
+          <h4 style="font-size:15px; font-weight:800; margin-bottom:3px; color:#1e1b4b;">
+            ${item.type === 'Tugas' ? item.title : `Status: ${item.status}`}
+          </h4>
+          <p style="font-size:12.5px; color:#1f2937;">Siswa: <strong>${item.student}</strong></p>
+          ${item.answer ? `<p style="font-size:12px; margin-top:6px; background:#ffffff; padding:9px 13px; border-radius:18px; border:2px solid #e9d5ff; color:#1e1b4b;">"${item.answer}"</p>` : ''}
+          ${item.fileName ? `
+            <div style="margin-top:6px;">
+              <span class="attachment-badge" onclick="downloadSubmittedFile(${item.subIdx})">
+                <i data-lucide="file-check" style="width:13px; height:13px;"></i>
+                File: ${item.fileName}
+              </span>
+            </div>
+          ` : ''}
+          ${item.note && item.note !== '-' ? `<p style="font-size:12px; margin-top:4px; color:#1f2937; font-weight:600;">Catatan: ${item.note}</p>` : ''}
+        </div>
+      `).join('');
+      refreshIcons();
+    }
+
+    function downloadSubmittedFile(subIndex) {
+      const sub = adminSubmissions[subIndex];
+      if (sub && sub.fileData) {
+        downloadBase64File(sub.fileData, sub.fileName);
+      }
+    }
+
+    function switchAdminPane(paneId, btnEl) {
+      document.querySelectorAll('.admin-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById(paneId).classList.add('active');
+
+      document.querySelectorAll('.admin-subtab-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      loadAdminLms();
+    }
+
+    function renderAdminPanels() {
+      // Di panel admin, daftar jawaban dan absensi berasal dari server (semua siswa)
+      const submittedTasks = adminSubmissions;
+      const attendanceLogs = adminAttendance;
+      const adminTaskList = document.getElementById('admin-task-list');
+      const themeClasses = ['task-theme-sky', 'task-theme-mint', 'task-theme-sunny', 'task-theme-pink'];
+      const bgVars = ['var(--task-sky-bg)', 'var(--task-mint-bg)', 'var(--task-sunny-bg)', 'var(--task-pink-bg)'];
+      const borderVars = ['var(--task-sky-border)', 'var(--task-mint-border)', 'var(--task-sunny-border)', 'var(--task-pink-border)'];
+
+      adminTaskList.innerHTML = tasksData.map((task, idx) => `
+        <div class="task-item-card ${themeClasses[idx % themeClasses.length]}" style="background: ${bgVars[idx % 4]}; border-color: ${borderVars[idx % 4]};">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+            <span class="subject-tag">${task.subject} • ${task.grade}</span>
+            <div style="display:flex; gap:6px;">
+              <button class="icon-btn-sm btn-edit-sm" onclick="editAdminTask('${task.id}')">Edit</button>
+              <button class="icon-btn-sm btn-del-sm" onclick="deleteAdminTask('${task.id}')">Hapus</button>
+            </div>
+          </div>
+          <h4 style="font-size:14.5px; font-weight:800; margin-bottom:3px; color:#1e1b4b;">${task.title}</h4>
+          <p style="font-size:12.5px; color:#1f2937;">${task.desc}</p>
+          ${task.fileName ? `<div><span class="attachment-badge" onclick="downloadWorksheetById('${task.id}')">📎 ${task.fileName}</span></div>` : ''}
+        </div>
+      `).join('');
+
+      const adminAnnList = document.getElementById('admin-announcement-list');
+      adminAnnList.innerHTML = announcementsData.map(ann => `
+        <div class="announcement-board-card" style="padding:14px 16px; margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+            <span class="subject-tag">${ann.category} • ${ann.target}</span>
+            <button class="icon-btn-sm btn-del-sm" onclick="deleteAnnouncement('${ann.id}')">Hapus</button>
+          </div>
+          <h4 style="font-size:14.5px; font-weight:800; margin-bottom:3px; color:#1e1b4b;">${ann.title}</h4>
+          <p style="font-size:12.5px; color:#1f2937;">${ann.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('attendance-count-badge').textContent = `${attendanceLogs.length} Data`;
+      const adminAttList = document.getElementById('admin-attendance-list');
+      if (attendanceLogs.length === 0) {
+        adminAttList.innerHTML = `<p style="font-size:12.5px; color:#0e7490; font-weight:600;">Belum ada siswa yang mengisi absensi.</p>`;
+      } else {
+        adminAttList.innerHTML = attendanceLogs.map(log => `
+          <div style="padding:12px 15px; border-radius:22px; background:#ffffff; border:2px solid #67e8f9; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:13px; color:#1e1b4b;">${log.student}</strong>
+              <span class="badge-status ${log.status === 'Hadir' ? 'badge-done' : 'badge-pending'}">${log.status}</span>
+            </div>
+            <div style="font-size:11.5px; color:#4b5563; margin-top:3px; font-weight:600;">
+              Waktu: ${log.time} ${log.note !== '-' ? `• Ket: ${log.note}` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('submission-count-badge').textContent = `${submittedTasks.length} Jawaban`;
+      const adminSubList = document.getElementById('admin-submission-list');
+      if (submittedTasks.length === 0) {
+        adminSubList.innerHTML = `<p style="font-size:12.5px; color:#3730a3; font-weight:600;">Belum ada jawaban tugas yang dikirim.</p>`;
+      } else {
+        adminSubList.innerHTML = submittedTasks.map((sub, idx) => `
+          <div style="padding:12px 15px; border-radius:22px; background:#ffffff; border:2px solid #a5b4fc; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:13px; color:#4f46e5;">${sub.student}</strong>
+              <span style="font-size:11px; color:#4b5563; font-weight:600;">${sub.time}</span>
+            </div>
+            <div style="font-size:12px; font-weight:800; margin-top:2px; color:#1e1b4b;">${sub.title}</div>
+            <p style="font-size:12px; color:#1f2937; margin-top:5px; background:#eef2ff; padding:8px 12px; border-radius:14px;">"${sub.answer}"</p>
+            ${sub.fileName ? `
+              <div style="margin-top:5px;">
+                <span class="attachment-badge" onclick="downloadSubmittedFile(${idx})">
+                  <i data-lucide="download" style="width:12px; height:12px;"></i>
+                  Unduh File: ${sub.fileName}
+                </span>
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+      }
+      refreshIcons();
+    }
+
+    async function saveAdminTask(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-task-id').value;
+      const subject = document.getElementById('admin-task-subject').value.trim();
+      const grade = document.getElementById('admin-task-grade').value;
+      const title = document.getElementById('admin-task-title').value.trim();
+      const desc = document.getElementById('admin-task-desc').value.trim();
+      const worksheet = document.getElementById('admin-task-worksheet').value.trim();
+      const fileInput = document.getElementById('admin-task-file');
+
+      let fileData = null;
+      let fileName = null;
+
+      if (fileInput.files && fileInput.files[0]) {
+        try {
+          fileName = fileInput.files[0].name;
+          fileData = await readFileAsBase64(fileInput.files[0]);
+        } catch (err) {
+          showToast(err.message || 'Gagal memproses file');
+          return;
+        }
+      }
+
+      if (editId) {
+        const idx = tasksData.findIndex(t => t.id === editId);
+        if (idx !== -1) {
+          tasksData[idx] = {
+            id: editId,
+            subject,
+            grade,
+            title,
+            desc,
+            worksheet,
+            fileData: fileData || tasksData[idx].fileData,
+            fileName: fileName || tasksData[idx].fileName
+          };
+        }
+        showToast('Tugas IPS berhasil diperbarui!');
+      } else {
+        tasksData.unshift({
+          id: 'task-ips-' + Date.now(),
+          subject,
+          grade,
+          title,
+          desc,
+          worksheet,
+          fileData,
+          fileName
+        });
+        showToast('Tugas IPS baru berhasil ditambahkan!');
+      }
+
+      saveDataToStorage();
+      resetAdminTaskForm();
+      renderAdminPanels();
+      renderTasks();
+    }
+
+    function editAdminTask(id) {
+      const task = tasksData.find(t => t.id === id);
+      if (!task) return;
+      document.getElementById('edit-task-id').value = task.id;
+      document.getElementById('admin-task-subject').value = task.subject;
+      document.getElementById('admin-task-grade').value = task.grade;
+      document.getElementById('admin-task-title').value = task.title;
+      document.getElementById('admin-task-desc').value = task.desc;
+      document.getElementById('admin-task-worksheet').value = task.worksheet || '';
+
+      if (task.fileName) {
+        document.getElementById('admin-file-name').textContent = task.fileName;
+        document.getElementById('admin-file-chip').classList.add('active');
+      } else {
+        clearFileInput('admin-task-file', 'admin-file-chip');
+      }
+
+      document.getElementById('admin-task-form-title').textContent = '✏️ Edit Tugas IPS';
+      document.getElementById('admin-task-submit-label').textContent = 'Simpan Perubahan';
+      document.getElementById('btn-cancel-edit').style.display = 'inline-block';
+      document.getElementById('admin-task-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAdminTaskForm() {
+      document.getElementById('admin-task-form').reset();
+      document.getElementById('admin-task-subject').value = 'Tugas IPS';
+      document.getElementById('edit-task-id').value = '';
+      clearFileInput('admin-task-file', 'admin-file-chip');
+      document.getElementById('admin-task-form-title').textContent = '+ Tambah Tugas IPS Baru';
+      document.getElementById('admin-task-submit-label').textContent = 'Simpan Tugas';
+      document.getElementById('btn-cancel-edit').style.display = 'none';
+    }
+
+    function deleteAdminTask(id) {
+      tasksData = tasksData.filter(t => t.id !== id);
+      saveDataToStorage();
+      renderAdminPanels();
+      renderTasks();
+      showToast('Tugas dihapus');
+    }
+
+    function saveAnnouncement(e) {
+      e.preventDefault();
+      const category = document.getElementById('ann-category').value.trim();
+      const target = document.getElementById('ann-target').value.trim();
+      const title = document.getElementById('ann-title').value.trim();
+      const desc = document.getElementById('ann-desc').value.trim();
+      const hasTaskBtn = document.getElementById('ann-has-task-btn').checked;
+
+      announcementsData.unshift({
+        id: 'ann-ips-' + Date.now(),
+        category,
+        target,
+        title,
+        desc,
+        hasTaskBtn
+      });
+
+      saveDataToStorage();
+      e.target.reset();
+      document.getElementById('ann-category').value = 'Tugas IPS';
+      document.getElementById('ann-has-task-btn').checked = true;
+      renderAdminPanels();
+      renderAnnouncementsBoard();
+      showToast('Pengumuman dipublikasikan ke Beranda!');
+    }
+
+    function deleteAnnouncement(id) {
+      announcementsData = announcementsData.filter(a => a.id !== id);
+      saveDataToStorage();
+      renderAdminPanels();
+      renderAnnouncementsBoard();
+      showToast('Pengumuman dihapus');
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

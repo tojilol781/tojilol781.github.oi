@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = parseInt(process.env.PORT || process.env.SERVER_PORT || '10260', 10);
-const HTML_FILE = path.join(__dirname, 'micro smp.html');
+const HTML_FILE = path.join(__dirname, 'lms sederhana SMP .html');
 
 // Baca .env sederhana (KEY=VALUE) agar SUPABASE_URL dan SUPABASE_ANON_KEY terbaca
 try {
@@ -26,14 +26,14 @@ const STATIC_FILES = {
 };
 
 // Admin: PIN dicek di server. Penulisan ke Supabase pakai service_role (tidak pernah dikirim ke browser)
-const ADMIN_PIN = process.env.ADMIN_PIN || '1234';
+const ADMIN_PIN = process.env.ADMIN_PIN || 'pgri2026';
 
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let data = '';
     req.on('data', (c) => {
       data += c;
-      if (data.length > 5000000) { reject(new Error('Data terlalu besar')); req.destroy(); }
+      if (data.length > 15000000) { reject(new Error('Data terlalu besar')); req.destroy(); }
     });
     req.on('end', () => resolve(data));
     req.on('error', reject);
@@ -71,6 +71,32 @@ async function handleAdmin(req, res, fn) {
 
 const MERGE = { Prefer: 'resolution=merge-duplicates,return=minimal' };
 
+// ===== LMS sederhana: tugas, pengumuman, jawaban, absensi disimpan di tabel lms_data =====
+function httpError(status, msg) { const e = new Error(msg); e.status = status; return e; }
+function clip(v, n) { return String(v == null ? '' : v).slice(0, n); }
+
+async function lmsGet(key) {
+  const r = await sbAdmin('GET', 'lms_data?key=eq.' + key + '&select=value');
+  const rows = await r.json();
+  return rows[0] && Array.isArray(rows[0].value) ? rows[0].value : null;
+}
+
+async function lmsSet(key, value) {
+  await sbAdmin('POST', 'lms_data?on_conflict=key', [{ key, value, updated_at: new Date().toISOString() }], MERGE);
+}
+
+// Handler LMS: needPin true = wajib header x-admin-pin
+async function handleLms(req, res, fn, needPin) {
+  try {
+    if (needPin && (req.headers['x-admin-pin'] || '') !== ADMIN_PIN) return sendJson(res, 401, { ok: false, error: 'PIN salah' });
+    const raw = req.method === 'POST' ? await readBody(req) : '';
+    const body = raw ? JSON.parse(raw) : {};
+    sendJson(res, 200, await fn(body));
+  } catch (err) {
+    sendJson(res, err.status || 500, { ok: false, error: String(err.message || err) });
+  }
+}
+
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
@@ -89,6 +115,77 @@ const server = http.createServer((req, res) => {
       await sbAdmin('POST', 'pengaturan_app?on_conflict=key', [{ key: 'reset', value: { version }, updated_at: new Date().toISOString() }], MERGE);
       return { ok: true, version };
     });
+  }
+
+  // Publik: data tugas dan pengumuman untuk siswa
+  if (urlPath === '/api/lms/data' && req.method === 'GET') {
+    return handleLms(req, res, async () => {
+      const [tasks, announcements] = await Promise.all([lmsGet('tasks'), lmsGet('announcements')]);
+      return { ok: true, tasks, announcements };
+    }, false);
+  }
+
+  // Admin: baca semua jawaban dan absensi siswa
+  if (urlPath === '/api/admin/lms' && req.method === 'GET') {
+    return handleLms(req, res, async () => {
+      const [submissions, attendance] = await Promise.all([lmsGet('submissions'), lmsGet('attendance')]);
+      return { ok: true, submissions: submissions || [], attendance: attendance || [] };
+    }, true);
+  }
+
+  // Admin: simpan tugas dan pengumuman
+  if (urlPath === '/api/admin/lms' && req.method === 'POST') {
+    return handleLms(req, res, async (body) => {
+      if (body.tasks !== undefined && !Array.isArray(body.tasks)) throw httpError(400, 'tasks harus berupa daftar');
+      if (body.announcements !== undefined && !Array.isArray(body.announcements)) throw httpError(400, 'announcements harus berupa daftar');
+      if (Array.isArray(body.tasks)) await lmsSet('tasks', body.tasks);
+      if (Array.isArray(body.announcements)) await lmsSet('announcements', body.announcements);
+      return { ok: true };
+    }, true);
+  }
+
+  // Siswa: kirim jawaban tugas
+  if (urlPath === '/api/lms/submit' && req.method === 'POST') {
+    return handleLms(req, res, async (b) => {
+      const title = clip(b.title, 300).trim();
+      const student = clip(b.student, 200).trim();
+      if (!title || !student) throw httpError(400, 'Nama dan judul tugas wajib diisi');
+      if (typeof b.fileData === 'string' && b.fileData.length > 4000000) throw httpError(400, 'Lampiran terlalu besar (maks 2.5 MB)');
+      const entry = {
+        type: 'Tugas',
+        title,
+        student,
+        answer: clip(b.answer, 5000),
+        fileName: b.fileName ? clip(b.fileName, 200) : null,
+        fileData: typeof b.fileData === 'string' && b.fileData.startsWith('data:') ? b.fileData : null,
+        timestamp: Date.now(),
+        time: clip(b.time, 60),
+      };
+      const list = (await lmsGet('submissions')) || [];
+      list.unshift(entry);
+      await lmsSet('submissions', list);
+      return { ok: true };
+    }, false);
+  }
+
+  // Siswa: kirim absensi
+  if (urlPath === '/api/lms/attendance' && req.method === 'POST') {
+    return handleLms(req, res, async (b) => {
+      const student = clip(b.student, 200).trim();
+      if (!student) throw httpError(400, 'Nama siswa wajib diisi');
+      const entry = {
+        type: 'Absensi',
+        student,
+        status: clip(b.status, 20),
+        note: clip(b.note, 300) || '-',
+        timestamp: Date.now(),
+        time: clip(b.time, 60),
+      };
+      const list = (await lmsGet('attendance')) || [];
+      list.unshift(entry);
+      await lmsSet('attendance', list);
+      return { ok: true };
+    }, false);
   }
 
   if (urlPath === '/supabase-config.js') {
