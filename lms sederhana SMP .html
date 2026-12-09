@@ -7,6 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#6b5fa6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Ruang Siswa" />
+  <link rel="manifest" href="/manifest-lms.json" />
+  <link rel="apple-touch-icon" href="/icon-192-v2.png" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
@@ -1510,6 +1515,10 @@
         </div>
 
         <div id="pane-tugas" class="admin-pane active">
+          <div class="admin-board-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <p style="font-size:12.5px; color:#1f2937; font-weight:600;">Reset data admin menghapus semua tugas, pengumuman, dan data siswa yang masuk di admin (jawaban dan absensi).</p>
+            <button type="button" class="icon-btn-sm btn-del-sm" onclick="resetAdminData()">Reset Data Admin</button>
+          </div>
           <div class="admin-board-card">
             <h3 id="admin-task-form-title" style="font-size:15.5px; font-weight:800; margin-bottom:12px; color:#1e1b4b;">+ Tambah Tugas IPS Baru</h3>
             <form id="admin-task-form" onsubmit="saveAdminTask(event)">
@@ -1602,6 +1611,10 @@
         </div>
 
         <div id="pane-absensi" class="admin-pane">
+          <div class="admin-board-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <p style="font-size:12.5px; color:#1f2937; font-weight:600;">Reset menghapus riwayat semua siswa: jawaban tugas, absensi, dan riwayat di HP siswa. Tugas dan pengumuman tidak ikut terhapus.</p>
+            <button type="button" class="icon-btn-sm btn-del-sm" onclick="resetStudentData()">Reset Riwayat Siswa</button>
+          </div>
           <div class="absensi-board-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
               <h3 style="font-size:15px; font-weight:800; color:#1e1b4b;">Rekap Kehadiran Siswa</h3>
@@ -1813,8 +1826,53 @@
         if (!d.ok) throw new Error(d.error);
         if (Array.isArray(d.tasks)) tasksData = d.tasks;
         if (Array.isArray(d.announcements)) announcementsData = d.announcements;
+        // Admin pernah reset riwayat: kosongkan riwayat lokal di perangkat ini sekali
+        const seenReset = Number(localStorage.getItem('ruang_siswa_reset_seen') || 0);
+        if (d.resetAt && d.resetAt > seenReset) {
+          submittedTasks = [];
+          attendanceLogs = [];
+          localStorage.setItem('ruang_siswa_tasks_ips_v8', '[]');
+          localStorage.setItem('ruang_siswa_attendance', '[]');
+          localStorage.setItem('ruang_siswa_reset_seen', String(d.resetAt));
+        }
       } catch (err) {
         showToast('Gagal memuat data dari server: ' + err.message);
+      }
+    }
+
+    // Reset data admin: tugas dan pengumuman (riwayat siswa tidak ikut)
+    async function resetAdminData() {
+      if (!confirm('Hapus SEMUA tugas, pengumuman, dan data siswa yang masuk di admin (jawaban dan absensi)?')) return;
+      try {
+        const r = await fetch('/api/admin/lms/reset-admin', { method: 'POST', headers: { 'x-admin-pin': ADMIN_KEY } });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error);
+        tasksData = [];
+        announcementsData = [];
+        adminSubmissions = [];
+        adminAttendance = [];
+        renderAnnouncementsBoard();
+        renderTasks();
+        renderAdminPanels();
+        showToast('Data admin dan data siswa yang masuk sudah direset');
+      } catch (err) {
+        showToast('Gagal reset: ' + err.message);
+      }
+    }
+
+    // Reset riwayat siswa di server (tugas dan pengumuman tetap)
+    async function resetStudentData() {
+      if (!confirm('Hapus SEMUA riwayat siswa (jawaban, absensi, dan riwayat di HP siswa)? Tugas dan pengumuman tidak ikut terhapus.')) return;
+      try {
+        const r = await fetch('/api/admin/lms/reset', { method: 'POST', headers: { 'x-admin-pin': ADMIN_KEY } });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error);
+        adminSubmissions = [];
+        adminAttendance = [];
+        renderAdminPanels();
+        showToast('Riwayat siswa sudah direset');
+      } catch (err) {
+        showToast('Gagal reset: ' + err.message);
       }
     }
 
@@ -2470,6 +2528,10 @@
       renderAdminPanels();
       renderAnnouncementsBoard();
       showToast('Pengumuman dihapus');
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw-lms.js').catch(() => {}));
     }
 
     initApp();

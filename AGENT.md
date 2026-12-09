@@ -1,24 +1,37 @@
 # KiosPanel project: whyu (Nano, Node.js 20)
 
 ## Ringkasan
-- Web microlearning SMP dalam satu file `micro smp.html`. Entry: `index.js` (Node http, tanpa dependency).
-- Port 10260 (PORT dan SERVER_PORT), listen 0.0.0.0. Domain whymicrolearning.kiospanel.my.id belum dicek di Domain tab.
+- Aplikasi LMS sederhana SMP PGRI Sumberagung (Ruang Siswa). Entry: `index.js` (Node http, tanpa dependency).
+- Port 10260 (PORT dan SERVER_PORT), listen 0.0.0.0. Alamat: http://163.52.135.176:10260.
+- Data disimpan di Supabase tabel `public.lms_data` (key text, value jsonb, updated_at). RLS aktif tanpa policy, akses hanya lewat server.
+- Keys: `tasks`, `announcements`, `submissions`, `attendance`. SQL: `supabase_lms.sql` (sudah dijalankan user).
 
 ## index.js
-- Melayani `/`, `/index.html`, file PWA (`STATIC_FILES`), dan `/supabase-config.js` (dari `.env`: SUPABASE_URL, SUPABASE_ANON_KEY).
-- Endpoint admin: POST `/api/admin/materi` (simpan materi ke tabel pengaturan_app key 'materi') dan POST `/api/admin/reset` (hapus nilai_siswa, naikkan version key 'reset'). Keduanya cek header `x-admin-pin` terhadap ADMIN_PIN (default 1234) dan menulis ke Supabase pakai SUPABASE_SERVICE_ROLE_KEY dari `.env`. Service role key tidak pernah dikirim ke browser.
+- Melayani `lms sederhana SMP .html` (konstanta HTML_FILE) di `/` dan `/index.html`.
+- File PWA (STATIC_FILES): `manifest-lms.json`, `sw-lms.js`, `icon-192-v2.png`, `icon-512-v2.png`.
+- `/supabase-config.js` dari `.env` (SUPABASE_URL, SUPABASE_ANON_KEY).
+- Publik: GET `/api/lms/data`, POST `/api/lms/submit`, POST `/api/lms/attendance`.
+- Admin (header x-admin-pin = ADMIN_PIN): GET dan POST `/api/admin/lms`, POST `/api/admin/lms/reset` (hapus submissions dan attendance saja, tugas dan pengumuman tetap).
+- ADMIN_PIN default ada di kode dan sama dengan ADMIN_KEY di halaman (masih di browser, belum dipindah ke server).
+- Helper: handleLms, lmsGet, lmsSet, sbAdmin, readBody (batas 15 MB), sendJson. Service role key hanya di server.
+- Lama, tidak disajikan: `micro smp.html`, `manifest.json`, `sw.js`, endpoint `/api/admin/materi` dan `/api/admin/reset` (belum dihapus).
 
-## Supabase
-- SQL yang harus dijalankan user: `supabase_nilai.sql` (nilai_siswa, simpan_nilai) dan `supabase_admin.sql` (pengaturan_app).
-- Tabel `pengaturan_app`: baca publik, tulis hanya lewat server.
-- Browser memanggil `syncRemoteData()` saat buka: ambil materi dari server dan cek versi reset (localStorage key smp_pgri_sumberagung_reset_seen).
-
-## Materi di `micro smp.html`
-- `DEFAULT_MODULES` sekitar baris 113. `saveModules()` menyimpan ke localStorage dan `pushMateriRemote()` ke server. Admin PIN dikirim dari STATE.adminPin (masih 1234 di kode).
-- Reset progres siswa (`resetStudentProgress`) sekarang juga menghapus nilai di Supabase dan menaikkan version reset, sehingga semua perangkat ikut reset.
+## Frontend
+- `lms sederhana SMP .html`: satu file, Tailwind dan Lucide dari CDN. Data tugas, pengumuman, jawaban, absensi dibaca dari server (loadRemoteData, loadAdminLms).
+- Tab admin: Kelola Tugas, Pengumuman, Data & Jawaban (tombol Reset Data Siswa, fungsi resetStudentData).
+- Service worker didaftarkan ke `/sw-lms.js` (cache `ruang-siswa-v1`, API tidak di-cache).
 
 ## Preferensi kerja
-- User pakai bahasa Indonesia santai, kata "codingan", "wpa" = PWA, "mapel".
+- User pakai bahasa Indonesia santai, "codingan", "wpa" = PWA, "mapel".
 - Jangan tampilkan PIN, nilai rahasia, atau isi .env. Jangan hapus file atau akun tanpa izin.
-- Setiap perubahan HTML: ekstrak `<script>` ke /tmp/imgtool/u*.js lalu `node --check`.
-- Pending: user belum menjalankan kedua SQL; belum diuji end-to-end; ADMIN_PIN masih di kode.
+- Setiap perubahan HTML: ekstrak `<script>` ke /tmp/imgtool/*.js lalu `node --check`.
+
+## Pending
+- Belum diuji end-to-end dari HP (buat tugas, kirim jawaban, cek di admin).
+- Login admin masih di browser. Belum disetujui dipindah ke server.
+- `.env` belum punya ADMIN_EMAIL, ADMIN_PASSWORD, TEACHER_PASSWORD (tidak dibuat ulang).
+- `lms Wahyu .html`, `supabase_setup.sql`, file PWA lama hilang dari root. Belum dikembalikan.
+- Dua siswa dengan nama sama tergabung di riwayat.
+- Reset riwayat siswa (`/api/admin/lms/reset`) sekarang juga menulis key `reset` = {at}. GET `/api/lms/data` mengembalikan `resetAt`. HP siswa yang `resetAt`-nya lebih baru dari `ruang_siswa_reset_seen` mengosongkan riwayat lokal (tugas dan absensi). Tombol admin: "Reset Riwayat Siswa".
+- Dua reset terpisah, hanya admin (header x-admin-pin): POST `/api/admin/lms/reset-admin` = kosongkan tasks dan announcements (tombol "Reset Data Admin" di tab Kelola Tugas). POST `/api/admin/lms/reset` = riwayat siswa (tombol "Reset Riwayat Siswa" di Data & Jawaban).
+- Koreksi: `/api/admin/lms/reset-admin` sekarang juga mengosongkan submissions dan attendance (data siswa yang masuk di admin). Riwayat di HP siswa tetap lewat `/api/admin/lms/reset`.

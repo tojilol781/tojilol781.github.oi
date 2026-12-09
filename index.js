@@ -23,6 +23,8 @@ const STATIC_FILES = {
   '/sw.js': ['sw.js', 'application/javascript; charset=utf-8'],
   '/icon-192-v2.png': ['icon-192-v2.png', 'image/png'],
   '/icon-512-v2.png': ['icon-512-v2.png', 'image/png'],
+  '/manifest-lms.json': ['manifest-lms.json', 'application/manifest+json; charset=utf-8'],
+  '/sw-lms.js': ['sw-lms.js', 'application/javascript; charset=utf-8'],
 };
 
 // Admin: PIN dicek di server. Penulisan ke Supabase pakai service_role (tidak pernah dikirim ke browser)
@@ -81,6 +83,12 @@ async function lmsGet(key) {
   return rows[0] && Array.isArray(rows[0].value) ? rows[0].value : null;
 }
 
+async function lmsGetRaw(key) {
+  const r = await sbAdmin('GET', 'lms_data?key=eq.' + key + '&select=value');
+  const rows = await r.json();
+  return rows[0] ? rows[0].value : null;
+}
+
 async function lmsSet(key, value) {
   await sbAdmin('POST', 'lms_data?on_conflict=key', [{ key, value, updated_at: new Date().toISOString() }], MERGE);
 }
@@ -120,8 +128,8 @@ const server = http.createServer((req, res) => {
   // Publik: data tugas dan pengumuman untuk siswa
   if (urlPath === '/api/lms/data' && req.method === 'GET') {
     return handleLms(req, res, async () => {
-      const [tasks, announcements] = await Promise.all([lmsGet('tasks'), lmsGet('announcements')]);
-      return { ok: true, tasks, announcements };
+      const [tasks, announcements, reset] = await Promise.all([lmsGet('tasks'), lmsGet('announcements'), lmsGetRaw('reset')]);
+      return { ok: true, tasks, announcements, resetAt: reset && reset.at ? Number(reset.at) : 0 };
     }, false);
   }
 
@@ -186,6 +194,27 @@ const server = http.createServer((req, res) => {
       await lmsSet('attendance', list);
       return { ok: true };
     }, false);
+  }
+
+  // Admin: reset data admin (tugas dan pengumuman). Riwayat siswa tidak ikut terhapus.
+  if (urlPath === '/api/admin/lms/reset-admin' && req.method === 'POST') {
+    return handleLms(req, res, async () => {
+      await lmsSet('tasks', []);
+      await lmsSet('announcements', []);
+      await lmsSet('submissions', []);
+      await lmsSet('attendance', []);
+      return { ok: true };
+    }, true);
+  }
+
+  // Admin: reset riwayat siswa (jawaban, absensi, dan riwayat di HP siswa). Tugas dan pengumuman tetap.
+  if (urlPath === '/api/admin/lms/reset' && req.method === 'POST') {
+    return handleLms(req, res, async () => {
+      await lmsSet('submissions', []);
+      await lmsSet('attendance', []);
+      await lmsSet('reset', { at: Date.now() });
+      return { ok: true };
+    }, true);
   }
 
   if (urlPath === '/supabase-config.js') {

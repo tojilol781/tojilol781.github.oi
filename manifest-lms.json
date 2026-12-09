@@ -1,0 +1,32 @@
+{
+  "name": "Ruang Siswa - SMP PGRI Sumberagung",
+  "short_name": "Ruang Siswa",
+  "description": "Ruang siswa SMP PGRI Sumberagung: tugas, pengumuman, dan absensi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f2f8",
+  "theme_color": "#6b5fa6",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icon-192-v2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
