@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruang Siswa - SMP PGRI Sumberagung</title>
+  <title>Ruang Siswa - SMKN DANDER</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1282,6 +1282,96 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* ===== Gaya ulang: hangat, lapang, tenang ===== */
+    :root {
+      --bg-outer: linear-gradient(160deg, #3d3568 0%, #50477f 55%, #675c9a 100%);
+      --bg-shell: linear-gradient(180deg, #f3e9da 0%, #e9dcc8 100%);
+      --text-main: #231d36;
+      --text-secondary: #302845;
+      --text-muted: #5b5468;
+      --bar-header-bg: linear-gradient(135deg, #4c3f85 0%, #7f5279 60%, #a8704f 100%);
+      --bar-hero-bg: linear-gradient(135deg, #f7ecd6 0%, #dfe9dc 100%);
+      --sticker-shadow: 0 1px 2px rgba(45, 38, 64, 0.06), 0 10px 28px -12px rgba(45, 38, 64, 0.24);
+      --sticker-shadow-hover: 0 2px 4px rgba(45, 38, 64, 0.08), 0 16px 34px -14px rgba(45, 38, 64, 0.3);
+      --radius-card: 26px;
+      --radius-inner: 20px;
+    }
+
+    /* Border putih tebal diganti tipis */
+    .top-header, .hero-card, .announcement-board-card,
+    [style*="solid #ffffff"], [style*="solid #fff;"] {
+      border-width: 1px !important;
+      border-color: rgba(255, 255, 255, 0.85) !important;
+    }
+
+    /* Bayangan keras ala stiker jadi lembut */
+    .btn-action, .btn-action.primary-btn,
+    [style*="0 4px 0"], [style*="0 6px 0"] {
+      box-shadow: 0 6px 16px -8px rgba(45, 38, 64, 0.35) !important;
+    }
+
+    .btn-action {
+      border-color: #e4dccd !important;
+      color: var(--text-main);
+    }
+
+    .assignment-highlight {
+      border-width: 1px !important;
+    }
+
+    /* Tab Tugas, Absensi, Riwayat: border dan bayangan dilembutkan */
+    .bottom-nav {
+      border: 1px solid #e4dccd !important;
+      box-shadow: 0 10px 26px -12px rgba(45, 38, 64, 0.3) !important;
+    }
+
+    .floating-task-card, .task-item-card, .absensi-board-card {
+      border-width: 1px !important;
+      border-color: rgba(255, 255, 255, 0.9) !important;
+      box-shadow: var(--sticker-shadow) !important;
+    }
+
+    .form-control {
+      border: 1px solid #e4dccd !important;
+      border-radius: 16px !important;
+      color: var(--text-main);
+      box-shadow: none !important;
+    }
+
+    .form-control:focus {
+      border-color: #5d4f94 !important;
+      box-shadow: 0 0 0 4px rgba(93, 79, 148, 0.16) !important;
+    }
+
+    .status-label {
+      border: 1px solid #e4dccd !important;
+      border-radius: 16px !important;
+      color: var(--text-secondary);
+      box-shadow: none !important;
+    }
+
+    #st-hadir:checked + .status-label,
+    #st-izin:checked + .status-label,
+    #st-sakit:checked + .status-label {
+      box-shadow: 0 6px 14px -8px rgba(45, 38, 64, 0.4) !important;
+      transform: none !important;
+    }
+
+    .btn-primary-full {
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      background: linear-gradient(135deg, #3f7f9a 0%, #2f6685 100%) !important;
+      box-shadow: 0 6px 16px -8px rgba(45, 38, 64, 0.4) !important;
+    }
+
+    .sticker-badge {
+      box-shadow: none !important;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
@@ -1301,7 +1391,7 @@
           </div>
           <div class="brand-text">
             <h1>Ruang Siswa</h1>
-            <p>SMP PGRI Sumberagung</p>
+            <p>SMKN DANDER</p>
           </div>
         </div>
         <div class="header-actions">
@@ -1335,7 +1425,7 @@
           </div>
           <h2 class="hero-title">Selamat belajar! <span class="wave-emoji">👋</span></h2>
           <p class="hero-subtitle">
-            Baca pengumuman, kerjakan tugas IPS, dan catat kehadiranmu di SMP PGRI Sumberagung.
+            Baca pengumuman, kerjakan tugas IPS, dan catat kehadiranmu di SMKN DANDER.
           </p>
 
           <div class="hero-illustration-wrap">
@@ -1434,7 +1524,7 @@
             ✅ ABSEN HARIAN
           </span>
         </div>
-        <p class="section-sub">Isi presensi harian siswa SMP PGRI Sumberagung.</p>
+        <p class="section-sub">Isi presensi harian siswa SMKN DANDER.</p>
 
         <div class="absensi-board-card">
           <form id="attendance-form" onsubmit="submitAttendance(event)">
@@ -1446,9 +1536,9 @@
             <div class="form-group">
               <label class="form-label" for="student-class">Kelas</label>
               <select id="student-class" class="form-control" required>
-                <option value="Kelas VII">Kelas VII</option>
-                <option value="Kelas VIII">Kelas VIII</option>
-                <option value="Kelas IX">Kelas IX</option>
+                <option value="Kelas X">Kelas X</option>
+                <option value="Kelas XI">Kelas XI</option>
+                <option value="Kelas XII">Kelas XII</option>
               </select>
             </div>
 
@@ -1633,6 +1723,8 @@
         </div>
       </section>
 
+      <p class="app-credit" style="text-align:center; font-size:12px; font-weight:600; color:var(--text-muted); margin:18px 0 96px;">Kreator by Danang Wahyudi</p>
+
     </main>
 
     <!-- Floating Bottom Navigation Kapsul Bulat Penuh -->
@@ -1672,7 +1764,7 @@
           </div>
           <div>
             <h3>Login Akun Admin</h3>
-            <p style="font-size:11.5px; color:#4b5563; font-weight:600;">SMP PGRI Sumberagung</p>
+            <p style="font-size:11.5px; color:#4b5563; font-weight:600;">SMKN DANDER</p>
           </div>
         </div>
         <button class="btn-close" onclick="closeAdminLoginModal()">

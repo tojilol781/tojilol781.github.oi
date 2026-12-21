@@ -1,7 +1,7 @@
 {
-  "name": "Ruang Siswa - SMP PGRI Sumberagung",
+  "name": "Ruang Siswa - SMKN DANDER",
   "short_name": "Ruang Siswa",
-  "description": "Ruang siswa SMP PGRI Sumberagung: tugas, pengumuman, dan absensi",
+  "description": "Ruang siswa SMKN DANDER: tugas, pengumuman, dan absensi",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
