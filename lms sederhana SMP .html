@@ -1620,9 +1620,9 @@
               <div class="form-group">
                 <label class="form-label">Kelas</label>
                 <select id="admin-task-grade" class="form-control">
-                  <option value="Kelas VII">Kelas VII</option>
-                  <option value="Kelas VIII">Kelas VIII</option>
-                  <option value="Kelas IX">Kelas IX</option>
+                  <option value="Kelas X">Kelas X</option>
+                  <option value="Kelas XI">Kelas XI</option>
+                  <option value="Kelas XII">Kelas XII</option>
                   <option value="Semua Kelas">Semua Kelas</option>
                 </select>
               </div>
@@ -1675,7 +1675,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label">Target Kelas</label>
-                <input type="text" id="ann-target" class="form-control" placeholder="Contoh: Kelas VII / Semua Siswa" required />
+                <input type="text" id="ann-target" class="form-control" placeholder="Contoh: Kelas X / Semua Siswa" required />
               </div>
               <div class="form-group">
                 <label class="form-label">Judul Pengumuman</label>
@@ -1804,7 +1804,7 @@
         </div>
         <div class="form-group">
           <label class="form-label">Nama & Kelas Siswa</label>
-          <input type="text" id="modal-student-info" class="form-control" placeholder="Contoh: Raka Pratama - VII A" required />
+          <input type="text" id="modal-student-info" class="form-control" placeholder="Contoh: Raka Pratama - X A" required />
         </div>
         <div class="form-group">
           <label class="form-label">Upload File Jawaban (JPG, PNG, PDF, DOCX, dll)</label>
@@ -1847,7 +1847,7 @@
       {
         id: 'task-ips-1',
         subject: 'Tugas IPS',
-        grade: 'Kelas VII',
+        grade: 'Kelas X',
         title: 'Kebutuhan atau keinginan?',
         desc: 'Bantu Raka menyusun uang saku. Unduh lembar latihan, pilih pengeluaran yang perlu didahulukan, lalu jelaskan alasanmu.',
         worksheet: '1. Kelompokkan pengeluaran Raka (Buku tulis, Minuman boba, Ongkos sekolah, Gantungan kunci) ke dalam Kebutuhan atau Keinginan.\n2. Jelaskan alasan prioritasmu berdasarkan skala prioritas kebutuhan!',
@@ -1857,7 +1857,7 @@
       {
         id: 'task-ips-2',
         subject: 'Tugas IPS',
-        grade: 'Kelas VII',
+        grade: 'Kelas X',
         title: 'Aktivitas Ekonomi Masyarakat',
         desc: 'Amati kegiatan produksi, distribusi, dan konsumsi di lingkungan sekitar rumahmu dan tuliskan contoh nyatanya.',
         worksheet: '1. Sebutkan masing-masing 2 contoh kegiatan produksi, distribusi, dan konsumsi yang ada di desa/kelurahanmu.\n2. Jelaskan peran pelaku ekonomi dalam kegiatan tersebut!',
@@ -1870,7 +1870,7 @@
       {
         id: 'ann-ips-1',
         category: 'Tugas IPS',
-        target: 'Kelas VII',
+        target: 'Kelas X',
         title: 'Kebutuhan atau keinginan?',
         desc: 'Bantu Raka menyusun uang saku. Unduh lembar latihan, pilih pengeluaran yang perlu didahulukan, lalu jelaskan alasanmu.',
         hasTaskBtn: true
@@ -2233,7 +2233,7 @@
       const bodyText = matchedTask && matchedTask.worksheet
         ? matchedTask.worksheet
         : '1. Bacalah instruksi pada papan pengumuman.\n2. Kerjakan soal IPS dengan teliti dan tuliskan alasanmu.';
-      generateTxtFile(title, subject || 'Tugas IPS', 'Kelas VII', bodyText);
+      generateTxtFile(title, subject || 'Tugas IPS', matchedTask ? matchedTask.grade : 'Kelas X', bodyText);
     }
 
     function generateTxtFile(title, subject, grade, bodyText) {
